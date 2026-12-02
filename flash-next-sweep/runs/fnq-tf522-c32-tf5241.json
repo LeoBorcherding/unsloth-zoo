@@ -1,0 +1,2922 @@
+{
+ "id": "tf522-c32",
+ "cfg": {
+  "steps": 10,
+  "id": "tf522-c32",
+  "offload": 32
+ },
+ "start_http": 200,
+ "start_resp": {
+  "job_id": "job_20261127_004152_130536f9",
+  "status": "error",
+  "message": "Training is already in progress. Stop current training before starting a new one.",
+  "error": "Training already active",
+  "error_code": null
+ },
+ "status": "error",
+ "error": "Stop and Save ended before a valid current-step checkpoint was written.",
+ "message": "Stop and Save ended before a valid current-step checkpoint was written.",
+ "warnings": [],
+ "phases_at_s": {
+  "loading_model": 3,
+  "error": 528
+ },
+ "elapsed_s": 562,
+ "peak_gpu_mib": 45788,
+ "peak_host_used_gib": 79.1,
+ "peak_proc_rss_gib": 151.1,
+ "host_total_gib": 176.9,
+ "median_step_s": null,
+ "steps_seen": 0,
+ "offload": null,
+ "samples": [
+  [
+   3.0,
+   "loading_model",
+   4310,
+   6.7,
+   5.2,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      5.2,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      33910,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   6.0,
+   "loading_model",
+   12172,
+   11.7,
+   19.7,
+   null
+  ],
+  [
+   9.1,
+   "loading_model",
+   15374,
+   19.2,
+   38.1,
+   null
+  ],
+  [
+   12.1,
+   "loading_model",
+   17774,
+   24.2,
+   49.2,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      49.2,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      33910,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   15.1,
+   "loading_model",
+   17774,
+   24.2,
+   49.6,
+   null
+  ],
+  [
+   18.1,
+   "loading_model",
+   17774,
+   24.2,
+   50.1,
+   null
+  ],
+  [
+   21.1,
+   "loading_model",
+   17774,
+   24.2,
+   50.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      50.5,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      33910,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   24.2,
+   "loading_model",
+   17774,
+   24.2,
+   50.9,
+   null
+  ],
+  [
+   27.2,
+   "loading_model",
+   17774,
+   24.2,
+   51.5,
+   null
+  ],
+  [
+   30.2,
+   "loading_model",
+   20176,
+   26.6,
+   54.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      54.5,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   33.2,
+   "loading_model",
+   20176,
+   26.6,
+   55.0,
+   null
+  ],
+  [
+   36.2,
+   "loading_model",
+   20176,
+   26.6,
+   55.5,
+   null
+  ],
+  [
+   39.2,
+   "loading_model",
+   20176,
+   26.6,
+   55.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      55.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   42.3,
+   "loading_model",
+   20176,
+   26.6,
+   56.2,
+   null
+  ],
+  [
+   45.3,
+   "loading_model",
+   20176,
+   26.6,
+   56.9,
+   null
+  ],
+  [
+   48.3,
+   "loading_model",
+   20176,
+   29.1,
+   59.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      59.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   51.3,
+   "loading_model",
+   20176,
+   29.1,
+   60.3,
+   null
+  ],
+  [
+   54.3,
+   "loading_model",
+   20176,
+   29.1,
+   60.7,
+   null
+  ],
+  [
+   57.3,
+   "loading_model",
+   20176,
+   29.1,
+   61.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      61.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   60.4,
+   "loading_model",
+   20176,
+   29.1,
+   61.6,
+   null
+  ],
+  [
+   63.4,
+   "loading_model",
+   20176,
+   29.2,
+   62.2,
+   null
+  ],
+  [
+   66.4,
+   "loading_model",
+   20176,
+   29.2,
+   62.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      62.7,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   69.4,
+   "loading_model",
+   20176,
+   29.2,
+   63.1,
+   null
+  ],
+  [
+   72.4,
+   "loading_model",
+   20176,
+   29.2,
+   63.5,
+   null
+  ],
+  [
+   75.5,
+   "loading_model",
+   20176,
+   29.2,
+   64.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      64.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   78.5,
+   "loading_model",
+   22578,
+   31.7,
+   67.0,
+   null
+  ],
+  [
+   81.5,
+   "loading_model",
+   22578,
+   31.7,
+   67.5,
+   null
+  ],
+  [
+   84.5,
+   "loading_model",
+   22578,
+   31.7,
+   67.9,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      67.9,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   87.5,
+   "loading_model",
+   22578,
+   31.7,
+   68.3,
+   null
+  ],
+  [
+   90.5,
+   "loading_model",
+   22578,
+   31.7,
+   68.7,
+   null
+  ],
+  [
+   93.6,
+   "loading_model",
+   22578,
+   32.3,
+   70.1,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      70.1,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   96.6,
+   "loading_model",
+   22578,
+   34.1,
+   72.2,
+   null
+  ],
+  [
+   99.6,
+   "loading_model",
+   22578,
+   34.1,
+   72.8,
+   null
+  ],
+  [
+   102.6,
+   "loading_model",
+   22578,
+   34.1,
+   73.1,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      73.1,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   105.6,
+   "loading_model",
+   22578,
+   34.1,
+   73.5,
+   null
+  ],
+  [
+   108.7,
+   "loading_model",
+   22578,
+   34.1,
+   74.1,
+   null
+  ],
+  [
+   111.7,
+   "loading_model",
+   22578,
+   34.1,
+   74.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      74.6,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   114.7,
+   "loading_model",
+   22578,
+   34.1,
+   75.2,
+   null
+  ],
+  [
+   117.7,
+   "loading_model",
+   22578,
+   34.1,
+   75.6,
+   null
+  ],
+  [
+   120.7,
+   "loading_model",
+   22578,
+   34.2,
+   76.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      76.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   123.7,
+   "loading_model",
+   22578,
+   34.2,
+   76.7,
+   null
+  ],
+  [
+   126.8,
+   "loading_model",
+   24978,
+   36.7,
+   79.6,
+   null
+  ],
+  [
+   129.8,
+   "loading_model",
+   24978,
+   36.6,
+   80.2,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      80.2,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   132.8,
+   "loading_model",
+   24978,
+   36.6,
+   80.6,
+   null
+  ],
+  [
+   135.8,
+   "loading_model",
+   24978,
+   36.6,
+   81.0,
+   null
+  ],
+  [
+   138.8,
+   "loading_model",
+   24978,
+   36.6,
+   81.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      81.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   141.8,
+   "loading_model",
+   24978,
+   39.1,
+   84.7,
+   null
+  ],
+  [
+   144.9,
+   "loading_model",
+   24978,
+   39.1,
+   85.2,
+   null
+  ],
+  [
+   147.9,
+   "loading_model",
+   24978,
+   39.1,
+   85.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      85.6,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   150.9,
+   "loading_model",
+   24978,
+   39.1,
+   85.9,
+   null
+  ],
+  [
+   153.9,
+   "loading_model",
+   24978,
+   39.1,
+   86.7,
+   null
+  ],
+  [
+   156.9,
+   "loading_model",
+   24978,
+   39.2,
+   87.2,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      87.2,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   159.9,
+   "loading_model",
+   24978,
+   39.1,
+   87.8,
+   null
+  ],
+  [
+   163.0,
+   "loading_model",
+   24978,
+   39.1,
+   88.1,
+   null
+  ],
+  [
+   166.0,
+   "loading_model",
+   24978,
+   39.1,
+   88.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      88.5,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   169.0,
+   "loading_model",
+   28180,
+   39.1,
+   89.2,
+   null
+  ],
+  [
+   172.0,
+   "loading_model",
+   28180,
+   41.6,
+   92.1,
+   null
+  ],
+  [
+   175.0,
+   "loading_model",
+   28180,
+   41.6,
+   92.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      92.7,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   178.1,
+   "loading_model",
+   28180,
+   41.6,
+   93.1,
+   null
+  ],
+  [
+   181.1,
+   "loading_model",
+   28180,
+   41.6,
+   93.4,
+   null
+  ],
+  [
+   184.1,
+   "loading_model",
+   28180,
+   41.6,
+   94.2,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      94.2,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   187.1,
+   "loading_model",
+   28180,
+   44.1,
+   97.1,
+   null
+  ],
+  [
+   190.1,
+   "loading_model",
+   28180,
+   44.1,
+   97.7,
+   null
+  ],
+  [
+   193.1,
+   "loading_model",
+   28180,
+   44.1,
+   98.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      98.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   196.2,
+   "loading_model",
+   28180,
+   44.1,
+   98.4,
+   null
+  ],
+  [
+   199.2,
+   "loading_model",
+   28180,
+   44.1,
+   99.0,
+   null
+  ],
+  [
+   202.2,
+   "loading_model",
+   28180,
+   44.1,
+   99.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      99.6,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   205.2,
+   "loading_model",
+   28180,
+   44.1,
+   100.1,
+   null
+  ],
+  [
+   208.2,
+   "loading_model",
+   28180,
+   44.1,
+   100.4,
+   null
+  ],
+  [
+   211.3,
+   "loading_model",
+   28180,
+   44.1,
+   100.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      100.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   214.3,
+   "loading_model",
+   28180,
+   44.1,
+   101.5,
+   null
+  ],
+  [
+   217.3,
+   "loading_model",
+   30580,
+   46.6,
+   104.3,
+   null
+  ],
+  [
+   220.3,
+   "loading_model",
+   30580,
+   46.6,
+   104.9,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      104.9,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   223.3,
+   "loading_model",
+   30580,
+   46.6,
+   105.3,
+   null
+  ],
+  [
+   226.3,
+   "loading_model",
+   30580,
+   46.6,
+   105.6,
+   null
+  ],
+  [
+   229.4,
+   "loading_model",
+   30580,
+   46.6,
+   106.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      106.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   232.4,
+   "loading_model",
+   30580,
+   48.4,
+   108.5,
+   null
+  ],
+  [
+   235.4,
+   "loading_model",
+   30580,
+   49.1,
+   109.6,
+   null
+  ],
+  [
+   238.4,
+   "loading_model",
+   30580,
+   49.1,
+   110.1,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      110.1,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   241.4,
+   "loading_model",
+   30580,
+   49.1,
+   110.5,
+   null
+  ],
+  [
+   244.5,
+   "loading_model",
+   30580,
+   49.1,
+   110.8,
+   null
+  ],
+  [
+   247.5,
+   "loading_model",
+   30580,
+   49.1,
+   111.4,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      111.4,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   250.5,
+   "loading_model",
+   30580,
+   49.1,
+   111.9,
+   null
+  ],
+  [
+   253.5,
+   "loading_model",
+   30580,
+   49.1,
+   112.4,
+   null
+  ],
+  [
+   256.5,
+   "loading_model",
+   30582,
+   49.1,
+   112.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      112.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   259.5,
+   "loading_model",
+   30582,
+   49.1,
+   113.1,
+   null
+  ],
+  [
+   262.6,
+   "loading_model",
+   30582,
+   49.1,
+   113.5,
+   null
+  ],
+  [
+   265.6,
+   "loading_model",
+   32982,
+   49.1,
+   114.1,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      114.1,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   268.6,
+   "loading_model",
+   32982,
+   51.6,
+   116.9,
+   null
+  ],
+  [
+   271.6,
+   "loading_model",
+   32982,
+   51.6,
+   117.4,
+   null
+  ],
+  [
+   274.6,
+   "loading_model",
+   32982,
+   51.6,
+   117.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      117.7,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   277.6,
+   "loading_model",
+   32982,
+   51.6,
+   118.0,
+   null
+  ],
+  [
+   280.7,
+   "loading_model",
+   32982,
+   51.6,
+   118.6,
+   null
+  ],
+  [
+   283.7,
+   "loading_model",
+   32982,
+   53.9,
+   121.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      121.4,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   286.7,
+   "loading_model",
+   32982,
+   54.1,
+   122.0,
+   null
+  ],
+  [
+   289.7,
+   "loading_model",
+   32982,
+   54.1,
+   122.5,
+   null
+  ],
+  [
+   292.7,
+   "loading_model",
+   32982,
+   54.1,
+   122.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      122.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   295.8,
+   "loading_model",
+   32982,
+   54.1,
+   123.2,
+   null
+  ],
+  [
+   298.8,
+   "loading_model",
+   32982,
+   54.1,
+   123.8,
+   null
+  ],
+  [
+   301.8,
+   "loading_model",
+   32982,
+   54.1,
+   124.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      124.3,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   304.8,
+   "loading_model",
+   32982,
+   54.1,
+   124.9,
+   null
+  ],
+  [
+   307.8,
+   "loading_model",
+   32982,
+   54.1,
+   125.3,
+   null
+  ],
+  [
+   310.9,
+   "loading_model",
+   32982,
+   54.1,
+   125.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      125.6,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   313.9,
+   "loading_model",
+   32982,
+   54.1,
+   126.3,
+   null
+  ],
+  [
+   316.9,
+   "loading_model",
+   35384,
+   56.6,
+   129.2,
+   null
+  ],
+  [
+   319.9,
+   "loading_model",
+   35384,
+   56.6,
+   129.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      129.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   322.9,
+   "loading_model",
+   35384,
+   56.6,
+   130.1,
+   null
+  ],
+  [
+   325.9,
+   "loading_model",
+   35384,
+   56.6,
+   130.5,
+   null
+  ],
+  [
+   329.0,
+   "loading_model",
+   35384,
+   56.6,
+   131.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      131.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   332.0,
+   "loading_model",
+   35384,
+   59.1,
+   134.0,
+   null
+  ],
+  [
+   335.0,
+   "loading_model",
+   35384,
+   59.1,
+   134.5,
+   null
+  ],
+  [
+   338.0,
+   "loading_model",
+   35384,
+   59.1,
+   135.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      135.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   341.0,
+   "loading_model",
+   35384,
+   59.1,
+   135.3,
+   null
+  ],
+  [
+   344.0,
+   "loading_model",
+   35384,
+   59.1,
+   135.8,
+   null
+  ],
+  [
+   347.1,
+   "loading_model",
+   35384,
+   59.1,
+   136.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      136.5,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   350.1,
+   "loading_model",
+   35384,
+   59.1,
+   137.0,
+   null
+  ],
+  [
+   353.1,
+   "loading_model",
+   35384,
+   59.1,
+   137.5,
+   null
+  ],
+  [
+   356.1,
+   "loading_model",
+   35384,
+   59.1,
+   137.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      137.7,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   359.1,
+   "loading_model",
+   35384,
+   59.1,
+   138.1,
+   null
+  ],
+  [
+   362.2,
+   "loading_model",
+   35384,
+   59.1,
+   138.7,
+   null
+  ],
+  [
+   365.2,
+   "loading_model",
+   37784,
+   61.6,
+   141.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      141.6,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   368.2,
+   "loading_model",
+   37784,
+   61.6,
+   142.0,
+   null
+  ],
+  [
+   371.2,
+   "loading_model",
+   37784,
+   61.6,
+   142.2,
+   null
+  ],
+  [
+   374.2,
+   "loading_model",
+   37784,
+   61.6,
+   142.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      142.6,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   377.2,
+   "loading_model",
+   37784,
+   61.6,
+   143.0,
+   null
+  ],
+  [
+   380.3,
+   "loading_model",
+   37784,
+   63.1,
+   144.9,
+   null
+  ],
+  [
+   383.3,
+   "loading_model",
+   37784,
+   64.1,
+   145.9,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      145.9,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   386.3,
+   "loading_model",
+   37784,
+   64.1,
+   146.3,
+   null
+  ],
+  [
+   389.3,
+   "loading_model",
+   37784,
+   64.1,
+   146.6,
+   null
+  ],
+  [
+   392.3,
+   "loading_model",
+   37784,
+   64.1,
+   146.9,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      146.9,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   395.4,
+   "loading_model",
+   37784,
+   64.1,
+   147.7,
+   null
+  ],
+  [
+   398.4,
+   "loading_model",
+   37784,
+   64.1,
+   148.2,
+   null
+  ],
+  [
+   401.4,
+   "loading_model",
+   37784,
+   64.1,
+   148.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      148.7,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   404.4,
+   "loading_model",
+   37784,
+   64.1,
+   149.0,
+   null
+  ],
+  [
+   407.4,
+   "loading_model",
+   37784,
+   64.1,
+   149.3,
+   null
+  ],
+  [
+   410.4,
+   "loading_model",
+   40186,
+   64.1,
+   149.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      149.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   413.5,
+   "loading_model",
+   40186,
+   66.6,
+   151.0,
+   null
+  ],
+  [
+   416.5,
+   "loading_model",
+   40186,
+   66.6,
+   150.7,
+   null
+  ],
+  [
+   419.5,
+   "loading_model",
+   40186,
+   66.6,
+   150.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      150.6,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   422.5,
+   "loading_model",
+   40186,
+   66.6,
+   150.4,
+   null
+  ],
+  [
+   425.5,
+   "loading_model",
+   40186,
+   66.6,
+   150.4,
+   null
+  ],
+  [
+   428.5,
+   "loading_model",
+   40186,
+   69.1,
+   151.1,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      151.1,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   431.6,
+   "loading_model",
+   40186,
+   69.1,
+   150.8,
+   null
+  ],
+  [
+   434.6,
+   "loading_model",
+   40186,
+   69.1,
+   150.6,
+   null
+  ],
+  [
+   437.6,
+   "loading_model",
+   40186,
+   69.1,
+   149.9,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      149.9,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   440.6,
+   "loading_model",
+   40186,
+   69.1,
+   149.5,
+   null
+  ],
+  [
+   443.6,
+   "loading_model",
+   40186,
+   69.1,
+   149.2,
+   null
+  ],
+  [
+   446.7,
+   "loading_model",
+   40186,
+   69.1,
+   149.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      149.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   449.7,
+   "loading_model",
+   40186,
+   69.1,
+   148.7,
+   null
+  ],
+  [
+   452.7,
+   "loading_model",
+   40186,
+   69.1,
+   148.5,
+   null
+  ],
+  [
+   455.7,
+   "loading_model",
+   43386,
+   71.6,
+   149.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      149.3,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   458.7,
+   "loading_model",
+   43386,
+   71.6,
+   149.0,
+   null
+  ],
+  [
+   461.7,
+   "loading_model",
+   43386,
+   71.6,
+   148.2,
+   null
+  ],
+  [
+   464.8,
+   "loading_model",
+   43386,
+   71.6,
+   147.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      147.8,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   467.8,
+   "loading_model",
+   43386,
+   71.6,
+   147.6,
+   null
+  ],
+  [
+   470.8,
+   "loading_model",
+   43386,
+   74.1,
+   148.4,
+   null
+  ],
+  [
+   473.8,
+   "loading_model",
+   43386,
+   74.1,
+   148.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      148.3,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   476.8,
+   "loading_model",
+   43386,
+   74.1,
+   148.0,
+   null
+  ],
+  [
+   479.8,
+   "loading_model",
+   43386,
+   74.1,
+   147.8,
+   null
+  ],
+  [
+   482.9,
+   "loading_model",
+   43386,
+   74.1,
+   147.4,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      147.4,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   485.9,
+   "loading_model",
+   43386,
+   74.1,
+   147.5,
+   null
+  ],
+  [
+   488.9,
+   "loading_model",
+   43388,
+   74.1,
+   147.0,
+   null
+  ],
+  [
+   491.9,
+   "loading_model",
+   43388,
+   74.1,
+   147.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      147.0,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   494.9,
+   "loading_model",
+   43388,
+   74.1,
+   146.9,
+   null
+  ],
+  [
+   498.0,
+   "loading_model",
+   43388,
+   74.1,
+   146.5,
+   null
+  ],
+  [
+   501.0,
+   "loading_model",
+   43388,
+   74.1,
+   146.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      146.5,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   504.0,
+   "loading_model",
+   45788,
+   76.6,
+   146.7,
+   null
+  ],
+  [
+   507.0,
+   "loading_model",
+   45788,
+   76.6,
+   146.5,
+   null
+  ],
+  [
+   510.0,
+   "loading_model",
+   45788,
+   76.6,
+   146.1,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      146.1,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   513.0,
+   "loading_model",
+   45788,
+   76.6,
+   145.9,
+   null
+  ],
+  [
+   516.1,
+   "loading_model",
+   45788,
+   76.6,
+   145.6,
+   null
+  ],
+  [
+   519.1,
+   "loading_model",
+   45788,
+   77.1,
+   146.1,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      146.1,
+      44884,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   522.1,
+   "loading_model",
+   45788,
+   79.1,
+   146.5,
+   null
+  ],
+  [
+   525.1,
+   "loading_model",
+   45788,
+   77.9,
+   2.0,
+   null
+  ],
+  [
+   528.1,
+   "error",
+   693,
+   4.8,
+   2.0,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.0,
+      42329,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      46018,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ],
+     [
+      0.1,
+      169,
+      "python3 /usr/local/bin/colab-fileshim.py"
+     ]
+    ]
+   }
+  ]
+ ],
+ "metrics": {
+  "job_id": "job_20261127_004152_130536f9",
+  "loss_history": [],
+  "lr_history": [],
+  "step_history": [],
+  "grad_norm_history": [],
+  "grad_norm_step_history": [],
+  "current_loss": null,
+  "current_lr": null,
+  "current_step": null
+ },
+ "log_hits": "t\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.67}\n{\"timestamp\": \"2026-11-27T00:51:43.004755Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.48}\n{\"timestamp\": \"2026-11-27T00:51:46.021938Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:51:49.040025Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:51:52.057248Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-27T00:51:55.074679Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.95}\n{\"timestamp\": \"2026-11-27T00:51:58.092536Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:52:01.111526Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.9}\n{\"timestamp\": \"2026-11-27T00:52:04.128884Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:52:07.146551Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:52:10.164857Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.58}\n{\"timestamp\": \"2026-11-27T00:52:13.182218Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:52:16.200350Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:52:19.217454Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:52:22.234470Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:52:25.252383Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:52:28.269286Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.48}\n{\"timestamp\": \"2026-11-27T00:52:31.286223Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-27T00:52:34.304957Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-27T00:52:37.322786Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:52:40.339790Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.48}\n{\"timestamp\": \"2026-11-27T00:52:43.357632Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:52:46.374893Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:52:49.392348Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:52:52.410313Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.55}\n{\"timestamp\": \"2026-11-27T00:52:55.428684Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.6}\n{\"timestamp\": \"2026-11-27T00:52:58.446408Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.61}\n{\"timestamp\": \"2026-11-27T00:53:01.464188Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:53:04.481455Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:53:07.499679Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.54}\n{\"timestamp\": \"2026-11-27T00:53:10.518273Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:53:13.538055Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.66}\n{\"timestamp\": \"2026-11-27T00:53:16.555887Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n",
+ "output_dir": "/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795738935"
+}

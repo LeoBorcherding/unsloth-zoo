@@ -1,0 +1,110 @@
+
+
+{"event": "plan-start", "plan": "f", "t": 1795733323.61984}
+{"event": "studio-python", "py": "/usr/bin/python3", "t": 1795733323.623068}
+{"event": "zoo", "rc": 0, "out": "", "t": 1795733333.660238}
+{"event": "zoo-version", "out": " os.path.dirname(unsloth_zoo.__file__))\n    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/unsloth_zoo/__init__.py\", line 531, in <module>\n    raise ImportError(\"Please install Unsloth via `pip install unsloth`!\")\nImportError: Please install Unsloth via `pip install unsloth`!\n", "t": 1795733334.7831619}
+
+Fetching 141 files:   0%|          | 0/141 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 141 files:   1%|          | 1/141 [00:00<01:24,  1.66it/s]
+Fetching 141 files:   3%|▎         | 4/141 [00:00<00:22,  6.07it/s]
+Fetching 141 files:   4%|▎         | 5/141 [00:20<00:22,  6.07it/s]
+Fetching 141 files:   4%|▍         | 6/141 [00:47<22:53, 10.18s/it]
+Fetching 141 files:  10%|▉         | 14/141 [01:28<13:59,  6.61s/it]
+Fetching 141 files:  16%|█▌        | 22/141 [02:09<11:35,  5.84s/it]
+Fetching 141 files:  21%|██▏       | 30/141 [02:49<10:13,  5.53s/it]
+Fetching 141 files:  27%|██▋       | 38/141 [03:25<08:47,  5.13s/it]
+Fetching 141 files:  33%|███▎      | 46/141 [03:59<07:39,  4.84s/it]
+Fetching 141 files:  38%|███▊      | 54/141 [04:34<06:45,  4.66s/it]
+Fetching 141 files:  44%|████▍     | 62/141 [05:13<06:13,  4.73s/it]
+Fetching 141 files:  50%|████▉     | 70/141 [05:47<05:26,  4.60s/it]
+Fetching 141 files:  55%|█████▌    | 78/141 [06:21<04:43,  4.49s/it]
+Fetching 141 files:  61%|██████    | 86/141 [06:56<04:04,  4.45s/it]
+Fetching 141 files:  67%|██████▋   | 94/141 [07:31<03:27,  4.40s/it]
+Fetching 141 files:  72%|███████▏  | 102/141 [08:05<02:50,  4.37s/it]
+Fetching 141 files:  78%|███████▊  | 110/141 [08:40<02:15,  4.36s/it]
+Fetching 141 files:  84%|████████▎ | 118/141 [09:14<01:40,  4.35s/it]
+Fetching 141 files:  89%|████████▉ | 126/141 [09:49<01:05,  4.34s/it]
+Fetching 141 files:  95%|█████████▌| 134/141 [09:49<00:21,  3.05s/it]
+Fetching 141 files:  97%|█████████▋| 137/141 [09:50<00:10,  2.64s/it]
+Fetching 141 files:  99%|█████████▊| 139/141 [09:51<00:04,  2.41s/it]
+Fetching 141 files: 100%|██████████| 141/141 [10:03<00:00,  2.91s/it]
+Fetching 141 files: 100%|██████████| 141/141 [10:03<00:00,  4.28s/it]
+{"event": "downloaded", "s": 604, "t": 1795733938.934607}
+{"event": "latest-tf", "try": 0, "out": "ot/.unsloth/studio/.venv_t5_latest.staging ...\n2026-11-26 22:59:04 [info     ] Installing tokenizers==0.23.3 (5/5) into /root/.unsloth/studio/.venv_t5_latest.staging ...\n2026-11-26 22:59:04 [info     ] Installed transformers 5.24.1 (latest) to /root/.unsloth/studio/.venv_t5_latest.staging\n2026-11-26 22:59:04 [info     ] Provisioned .venv_t5_latest with transformers 5.24.1\n{'success': True, 'version': '5.24.1', 'message': 'Installed transformers 5.24.1 into the latest sidecar (pinned: 5.24.1).'}\n", "t": 1795733944.8232906}
+{"event": "shot", "name": "00-studio-home", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795734033.969599}
+{"event": "start", "id": "f-long-q-c16", "cfg": {"steps": 200, "id": "f-long-q-c16", "offload": 16, "cutoff": 4500, "load_in_4bit": true}, "t": 1795734039.0370276}
+{"event": "shot", "name": "f-long-q-c16-training", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795734688.852273}
+{"event": "done", "id": "f-long-q-c16", "status": "completed", "peak_gpu_mib": 90828, "rss": 129.6, "median_step_s": 12.09, "error": "", "t": 1795737326.9863625}
+{"event": "start", "id": "f-q-off-rerun", "cfg": {"steps": 10, "id": "f-q-off-rerun", "offload": 0, "load_in_4bit": true}, "t": 1795737352.0111985}
+{"event": "shot", "name": "f-q-off-rerun-end", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795737967.2904828}
+{"event": "done", "id": "f-q-off-rerun", "status": "error", "peak_gpu_mib": 97250, "rss": 124.8, "median_step_s": null, "error": "CUDA out of memory. Tried to allocate 3.12 GiB. GPU 0 has a total capacity of 94.97 GiB of which 3.10 GiB is free. Process 840 has 684.00 MiB memory in use. Including non-PyTorch memory, this process has 91.18 GiB memory in use. Of the allocated memory 89.70 GiB is allocated by PyTorch, and 842.68 M", "t": 1795737967.2986486}
+{"event": "start", "id": "f-q-c16-ctx8192", "cfg": {"steps": 10, "id": "f-q-c16-ctx8192", "offload": 16, "ctx": 8192, "load_in_4bit": true}, "t": 1795737992.3277948}
+{"event": "shot", "name": "f-q-c16-ctx8192-end", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795738527.2129967}
+{"event": "done", "id": "f-q-c16-ctx8192", "status": "error", "peak_gpu_mib": 97064, "rss": 145.3, "median_step_s": null, "error": "CUDA out of memory. Tried to allocate 400.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 186.50 MiB is free. Process 840 has 684.00 MiB memory in use. Including non-PyTorch memory, this process has 94.04 GiB memory in use. Of the allocated memory 92.64 GiB is allocated by PyTorch, and 690.", "t": 1795738527.2240095}
+{"event": "start", "id": "f-q-c24-ctx8192", "cfg": {"steps": 10, "id": "f-q-c24-ctx8192", "offload": 24, "ctx": 8192, "load_in_4bit": true}, "t": 1795738552.2513032}
+{"event": "shot", "name": "f-q-c24-ctx8192-training", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795739267.1899266}
+{"event": "done", "id": "f-q-c24-ctx8192", "status": "completed", "peak_gpu_mib": 97250, "rss": 135.8, "median_step_s": 102.63, "error": "", "t": 1795739895.0976715}
+{"event": "start", "id": "f-q-c16-ga4", "cfg": {"steps": 10, "id": "f-q-c16-ga4", "offload": 16, "accum": 4, "load_in_4bit": true}, "t": 1795739920.128247}
+{"event": "shot", "name": "f-q-c16-ga4-training", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795740520.3522258}
+{"event": "done", "id": "f-q-c16-ga4", "status": "completed", "peak_gpu_mib": 91134, "rss": 133.9, "median_step_s": 54.34, "error": "", "t": 1795740894.1947913}
+{"event": "start", "id": "f-c36-ctx8192", "cfg": {"steps": 10, "id": "f-c36-ctx8192", "offload": 36, "ctx": 8192}, "t": 1795740919.2205155}
+{"event": "plan-start", "plan": "t2", "t": 1795741071.7228816}
+{"event": "studio-python", "py": "/usr/bin/python3", "t": 1795741071.727251}
+{"event": "zoo-version", "out": " os.path.dirname(unsloth_zoo.__file__))\n    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/unsloth_zoo/__init__.py\", line 531, in <module>\n    raise ImportError(\"Please install Unsloth via `pip install unsloth`!\")\nImportError: Please install Unsloth via `pip install unsloth`!\n", "t": 1795741072.762975}
+
+Fetching 141 files:   0%|          | 0/141 [00:00<?, ?it/s]
+Fetching 141 files: 100%|██████████| 141/141 [00:00<00:00, 5221.26it/s]
+{"event": "downloaded", "s": 0, "t": 1795741073.2464004}
+{"event": "shot", "name": "00-studio-home", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795741106.8591466}
+{"event": "start", "id": "t2-save-c32", "cfg": {"steps": 10, "id": "t2-save-c32", "offload": 32, "save_steps": 5, "post": ["files", "gen", "export"]}, "t": 1795741111.883036}
+{"event": "shot", "name": "t2-save-c32-end", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795741388.550826}
+{"event": "post", "id": "t2-save-c32", "act": "files", "res": "{'listing': \"du: cannot access 'None': No such file or directory\\n\"}", "t": 1795741388.5685234}
+{"event": "post", "id": "t2-save-c32", "act": "gen", "res": "{'crash': \"IndexError('list index out of range')\"}", "t": 1795741388.5686169}
+{"event": "post", "id": "t2-save-c32", "act": "export", "res": "{'checkpoint': None, 'gpu_before': 783, 'load': (422, '{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"checkpoint_path\"],\"msg\":\"Input should be a valid string\",\"input\":null}]}'), 'load_s': 0, 'export_lora_gguf': (400, '{\"detail\":\"No export subprocess running. Load a checkpoint first.\"}'), 'export_s': 0, 'peak_gpu_mib': 783, 'files': '', 'logs': \"{'entries': [], 'cursor': 0, 'active': False}\", 'cleanup': (200, {'success': True, 'message': 'Memory cleanup completed successfully', 'details': None})}", "t": 1795741388.6254601}
+{"event": "done", "id": "t2-save-c32", "status": "stopped", "peak_gpu_mib": 40196, "rss": 160.1, "median_step_s": null, "error": "", "t": 1795741388.6268559}
+{"event": "start", "id": "t2-resume-c32", "cfg": {"steps": 20, "id": "t2-resume-c32", "offload": 32, "save_steps": 5, "resume_of": "t2-save-c32", "post": ["files"]}, "t": 1795741413.653343}
+{"event": "plan-start", "plan": "t2", "t": 1795741493.426498}
+{"event": "studio-python", "py": "/usr/bin/python3", "t": 1795741493.431286}
+{"event": "zoo-version", "out": " os.path.dirname(unsloth_zoo.__file__))\n    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/unsloth_zoo/__init__.py\", line 531, in <module>\n    raise ImportError(\"Please install Unsloth via `pip install unsloth`!\")\nImportError: Please install Unsloth via `pip install unsloth`!\n", "t": 1795741494.4677236}
+
+Fetching 141 files:   0%|          | 0/141 [00:00<?, ?it/s]
+Fetching 141 files: 100%|██████████| 141/141 [00:00<00:00, 4750.60it/s]
+{"event": "downloaded", "s": 0, "t": 1795741494.9397264}
+{"event": "shot", "name": "00-studio-home", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795741528.5520825}
+{"event": "start", "id": "t2-save-c32", "cfg": {"steps": 10, "id": "t2-save-c32", "offload": 32, "save_steps": 5, "post": ["files", "gen", "export"]}, "t": 1795741533.5761847}
+{"event": "shot", "name": "t2-save-c32-end", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795741617.0785787}
+{"event": "post", "id": "t2-save-c32", "act": "files", "res": "{'listing': \"du: cannot access 'None': No such file or directory\\n\"}", "t": 1795741617.0876293}
+{"event": "post", "id": "t2-save-c32", "act": "gen", "res": "{'crash': \"IndexError('list index out of range')\"}", "t": 1795741617.087739}
+{"event": "post", "id": "t2-save-c32", "act": "export", "res": "{'checkpoint': None, 'gpu_before': 783, 'load': (422, '{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"checkpoint_path\"],\"msg\":\"Input should be a valid string\",\"input\":null}]}'), 'load_s': 0, 'export_lora_gguf': (400, '{\"detail\":\"No export subprocess running. Load a checkpoint first.\"}'), 'export_s': 0, 'peak_gpu_mib': 0, 'files': '', 'logs': \"{'entries': [], 'cursor': 0, 'active': False}\", 'cleanup': (200, {'success': True, 'message': 'Memory cleanup completed successfully', 'details': None})}", "t": 1795741617.1217287}
+{"event": "done", "id": "t2-save-c32", "status": "error", "peak_gpu_mib": 1480, "rss": 2.3, "median_step_s": null, "error": "`unsloth/Qwen3.8-Flash-Next-FP8` is not supported yet in `transformers==5.5.4`.\nPlease update transformers via `pip install --upgrade transformers` and try again.", "t": 1795741617.122119}
+{"event": "start", "id": "t2-resume-c32", "cfg": {"steps": 20, "id": "t2-resume-c32", "offload": 32, "save_steps": 5, "resume_of": "t2-save-c32", "post": ["files"]}, "t": 1795741642.1470766}
+{"event": "plan-start", "plan": "t2", "t": 1795741704.105315}
+{"event": "studio-python", "py": "/usr/bin/python3", "t": 1795741704.1084542}
+{"event": "zoo-version", "out": " os.path.dirname(unsloth_zoo.__file__))\n    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/unsloth_zoo/__init__.py\", line 531, in <module>\n    raise ImportError(\"Please install Unsloth via `pip install unsloth`!\")\nImportError: Please install Unsloth via `pip install unsloth`!\n", "t": 1795741705.1374364}
+
+Fetching 141 files:   0%|          | 0/141 [00:00<?, ?it/s]
+Fetching 141 files: 100%|██████████| 141/141 [00:00<00:00, 4841.76it/s]
+{"event": "downloaded", "s": 0, "t": 1795741705.5985096}
+{"event": "shot", "name": "00-studio-home", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795741739.2136295}
+{"event": "start", "id": "t2-save-c32", "cfg": {"steps": 10, "id": "t2-save-c32", "offload": 32, "save_steps": 5, "post": ["files", "gen", "export"]}, "t": 1795741744.2398279}
+{"event": "shot", "name": "t2-save-c32-end", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795742295.6650555}
+{"event": "post", "id": "t2-save-c32", "act": "files", "res": "{'listing': '8.0K\\t/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224\\n/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224\\n/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224/unsloth_row_bound.json\\n'}", "t": 1795742295.67715}
+{"event": "post", "id": "t2-save-c32", "act": "gen", "res": "{'crash': \"IndexError('list index out of range')\"}", "t": 1795742295.6772907}
+{"event": "post", "id": "t2-save-c32", "act": "export", "res": "{'checkpoint': '/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224', 'gpu_before': 703, 'load': (400, '{\"detail\":\"Failed to load checkpoint: Unsloth: Failed to load model. Both AutoConfig and PeftConfig loading failed.\\\\n\\\\nAutoConfig error: Unrecognized model in /root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224. Should have a `model_type` key in its config.json.\\\\n\\\\nPeftConfig error: Can\\'t find \\'adapter_config.json\\' at \\'/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224\\'\\\\n\\\\n\"}'), 'load_s': 10, 'export_lora_gguf': (400, '{", "t": 1795742307.6857605}
+{"event": "done", "id": "t2-save-c32", "status": "error", "peak_gpu_mib": 96030, "rss": 152.6, "median_step_s": null, "error": "CUDA out of memory. Tried to allocate 3.12 GiB. GPU 0 has a total capacity of 94.97 GiB of which 1.19 GiB is free. Process 840 has 684.00 MiB memory in use. Including non-PyTorch memory, this process has 92.96 GiB memory in use. Of the allocated memory 91.85 GiB is allocated by PyTorch, and 415.30 M", "t": 1795742307.6871467}
+{"event": "start", "id": "t2-resume-c32", "cfg": {"steps": 20, "id": "t2-resume-c32", "offload": 32, "save_steps": 5, "resume_of": "t2-save-c32", "post": ["files"]}, "t": 1795742332.7176187}
+{"event": "shot", "name": "t2-resume-c32-end", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795742366.321863}
+{"event": "post", "id": "t2-resume-c32", "act": "files", "res": "{'listing': '8.0K\\t/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224\\n/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224\\n/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795742224/unsloth_row_bound.json\\n'}", "t": 1795742366.3313286}
+{"event": "done", "id": "t2-resume-c32", "status": null, "peak_gpu_mib": 0, "rss": 0, "median_step_s": null, "error": "", "t": 1795742366.3315208}
+{"event": "start", "id": "t2-long-c32", "cfg": {"steps": 200, "id": "t2-long-c32", "offload": 32, "cutoff": 4500}, "t": 1795742391.3565626}
+{"event": "plan-start", "plan": "z989", "t": 1795742941.744253}
+{"event": "studio-python", "py": "/usr/bin/python3", "t": 1795742941.7582633}
+{"event": "zoo-version", "out": " os.path.dirname(unsloth_zoo.__file__))\n    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/unsloth_zoo/__init__.py\", line 527, in <module>\n    raise ImportError(\"Please install Unsloth via `pip install unsloth`!\")\nImportError: Please install Unsloth via `pip install unsloth`!\n", "t": 1795742942.7938643}
+
+Fetching 141 files:   0%|          | 0/141 [00:00<?, ?it/s]
+Fetching 141 files: 100%|██████████| 141/141 [00:00<00:00, 4891.18it/s]
+{"event": "downloaded", "s": 0, "t": 1795742943.2590616}
+{"event": "shot", "name": "00-studio-home", "ok": false, "err": "20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not editable\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not editable\n     - retrying fill action\n       - waiting 500ms\n\n", "t": 1795742978.2991493}
+{"event": "start", "id": "z989-c32", "cfg": {"steps": 10, "id": "z989-c32", "offload": 32}, "t": 1795742983.3233862}

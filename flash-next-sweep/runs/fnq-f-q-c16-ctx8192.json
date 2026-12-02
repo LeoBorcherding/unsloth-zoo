@@ -1,0 +1,2746 @@
+{
+ "id": "f-q-c16-ctx8192",
+ "cfg": {
+  "steps": 10,
+  "id": "f-q-c16-ctx8192",
+  "offload": 16,
+  "ctx": 8192,
+  "load_in_4bit": true
+ },
+ "start_http": 200,
+ "start_resp": {
+  "job_id": "job_20261127_000632_94873f59",
+  "status": "queued",
+  "message": "Training job queued and starting in subprocess",
+  "error": null,
+  "error_code": null
+ },
+ "status": "error",
+ "error": "CUDA out of memory. Tried to allocate 400.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 186.50 MiB is free. Process 840 has 684.00 MiB memory in use. Including non-PyTorch memory, this process has 94.04 GiB memory in use. Of the allocated memory 92.64 GiB is allocated by PyTorch, and 690.55 MiB is reserved by PyTorch but unallocated.",
+ "message": "Running first training step (batch 1 of up to 1)... Loss appears after the optimizer step.",
+ "warnings": [],
+ "phases_at_s": {
+  "loading_model": 5,
+  "training": 14,
+  "configuring": 271,
+  "error": 500
+ },
+ "elapsed_s": 535,
+ "peak_gpu_mib": 97064,
+ "peak_host_used_gib": 49.7,
+ "peak_proc_rss_gib": 145.3,
+ "host_total_gib": 176.9,
+ "median_step_s": null,
+ "steps_seen": 0,
+ "offload": null,
+ "samples": [
+  [
+   4.9,
+   "loading_model",
+   693,
+   5.0,
+   2.1,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.6,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   7.9,
+   "loading_model",
+   693,
+   5.2,
+   2.1,
+   null
+  ],
+  [
+   10.9,
+   "loading_model",
+   1390,
+   6.0,
+   2.1,
+   null
+  ],
+  [
+   14.0,
+   "training",
+   1390,
+   6.1,
+   2.1,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      1.9,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   17.0,
+   "loading_model",
+   1390,
+   6.2,
+   2.1,
+   null
+  ],
+  [
+   20.0,
+   "loading_model",
+   1390,
+   6.2,
+   2.1,
+   null
+  ],
+  [
+   23.0,
+   "training",
+   1390,
+   6.6,
+   2.3,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      1.7,
+      31743,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      1.7,
+      31739,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ]
+    ]
+   }
+  ],
+  [
+   26.0,
+   "training",
+   1390,
+   7.1,
+   2.2,
+   null
+  ],
+  [
+   29.0,
+   "training",
+   1390,
+   7.4,
+   2.2,
+   null
+  ],
+  [
+   32.1,
+   "training",
+   1390,
+   8.1,
+   2.3,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      1.9,
+      31734,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      1.9,
+      31735,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ]
+    ]
+   }
+  ],
+  [
+   35.1,
+   "training",
+   1390,
+   8.6,
+   2.2,
+   null
+  ],
+  [
+   38.1,
+   "loading_model",
+   1388,
+   6.2,
+   2.1,
+   null
+  ],
+  [
+   41.1,
+   "loading_model",
+   1390,
+   6.3,
+   2.2,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      2.2,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      1.7,
+      31860,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ]
+    ]
+   }
+  ],
+  [
+   44.1,
+   "loading_model",
+   1390,
+   6.3,
+   2.2,
+   null
+  ],
+  [
+   47.2,
+   "loading_model",
+   1390,
+   6.4,
+   2.3,
+   null
+  ],
+  [
+   50.2,
+   "loading_model",
+   1390,
+   6.4,
+   2.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      2.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   53.2,
+   "loading_model",
+   1390,
+   6.4,
+   2.3,
+   null
+  ],
+  [
+   56.2,
+   "loading_model",
+   2610,
+   6.4,
+   2.6,
+   null
+  ],
+  [
+   59.2,
+   "loading_model",
+   3810,
+   6.4,
+   3.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      3.5,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   62.3,
+   "loading_model",
+   3810,
+   6.4,
+   4.5,
+   null
+  ],
+  [
+   65.3,
+   "loading_model",
+   4630,
+   6.4,
+   5.4,
+   null
+  ],
+  [
+   68.3,
+   "loading_model",
+   6370,
+   6.4,
+   6.4,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      6.4,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   71.3,
+   "loading_model",
+   9172,
+   6.4,
+   7.5,
+   null
+  ],
+  [
+   74.3,
+   "loading_model",
+   9172,
+   6.5,
+   8.4,
+   null
+  ],
+  [
+   77.3,
+   "loading_model",
+   9172,
+   6.5,
+   9.4,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      9.4,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   80.4,
+   "loading_model",
+   10572,
+   6.5,
+   10.4,
+   null
+  ],
+  [
+   83.4,
+   "loading_model",
+   10572,
+   6.5,
+   11.2,
+   null
+  ],
+  [
+   86.4,
+   "loading_model",
+   12014,
+   7.8,
+   13.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      13.6,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   89.4,
+   "loading_model",
+   12014,
+   7.8,
+   14.6,
+   null
+  ],
+  [
+   92.4,
+   "loading_model",
+   12014,
+   7.8,
+   15.7,
+   null
+  ],
+  [
+   95.5,
+   "loading_model",
+   12014,
+   7.8,
+   16.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      16.7,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   98.5,
+   "loading_model",
+   12014,
+   7.8,
+   17.5,
+   null
+  ],
+  [
+   101.5,
+   "loading_model",
+   13436,
+   7.8,
+   18.7,
+   null
+  ],
+  [
+   104.5,
+   "loading_model",
+   13436,
+   7.8,
+   19.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      19.6,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   107.5,
+   "loading_model",
+   13436,
+   7.8,
+   20.6,
+   null
+  ],
+  [
+   110.5,
+   "loading_model",
+   14816,
+   9.1,
+   22.9,
+   null
+  ],
+  [
+   113.6,
+   "loading_model",
+   17618,
+   10.4,
+   32.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      32.8,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   116.6,
+   "loading_model",
+   24446,
+   13.1,
+   51.8,
+   null
+  ],
+  [
+   119.6,
+   "loading_model",
+   30072,
+   15.9,
+   70.8,
+   null
+  ],
+  [
+   122.6,
+   "loading_model",
+   34458,
+   18.4,
+   87.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      87.9,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   125.6,
+   "loading_model",
+   37300,
+   19.8,
+   95.6,
+   null
+  ],
+  [
+   128.7,
+   "loading_model",
+   37300,
+   19.8,
+   96.2,
+   null
+  ],
+  [
+   131.7,
+   "loading_model",
+   37300,
+   19.8,
+   97.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      97.0,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   134.7,
+   "loading_model",
+   38562,
+   19.8,
+   98.0,
+   null
+  ],
+  [
+   137.7,
+   "loading_model",
+   38562,
+   19.8,
+   98.8,
+   null
+  ],
+  [
+   140.7,
+   "loading_model",
+   40062,
+   19.8,
+   99.9,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      99.9,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   143.8,
+   "loading_model",
+   40062,
+   21.1,
+   102.1,
+   null
+  ],
+  [
+   146.8,
+   "loading_model",
+   40062,
+   21.1,
+   102.8,
+   null
+  ],
+  [
+   149.8,
+   "loading_model",
+   40104,
+   21.1,
+   104.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      104.0,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   152.8,
+   "loading_model",
+   40104,
+   21.1,
+   104.9,
+   null
+  ],
+  [
+   155.8,
+   "loading_model",
+   40104,
+   21.1,
+   105.8,
+   null
+  ],
+  [
+   158.8,
+   "loading_model",
+   41484,
+   21.1,
+   107.0,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      107.0,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   161.9,
+   "loading_model",
+   41484,
+   21.1,
+   107.7,
+   null
+  ],
+  [
+   164.9,
+   "loading_model",
+   42766,
+   22.4,
+   110.3,
+   null
+  ],
+  [
+   167.9,
+   "loading_model",
+   42766,
+   22.4,
+   111.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      111.5,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   170.9,
+   "loading_model",
+   43688,
+   22.5,
+   112.7,
+   null
+  ],
+  [
+   173.9,
+   "loading_model",
+   43688,
+   22.4,
+   113.6,
+   null
+  ],
+  [
+   177.0,
+   "loading_model",
+   43688,
+   22.5,
+   114.5,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      114.5,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   180.0,
+   "loading_model",
+   46888,
+   22.5,
+   115.7,
+   null
+  ],
+  [
+   183.0,
+   "loading_model",
+   46888,
+   22.5,
+   116.4,
+   null
+  ],
+  [
+   186.0,
+   "loading_model",
+   46890,
+   23.8,
+   118.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      118.8,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   189.0,
+   "loading_model",
+   46890,
+   23.8,
+   119.7,
+   null
+  ],
+  [
+   192.0,
+   "loading_model",
+   46890,
+   23.8,
+   120.6,
+   null
+  ],
+  [
+   195.1,
+   "loading_model",
+   46890,
+   23.8,
+   121.8,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      121.8,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   198.1,
+   "loading_model",
+   46890,
+   23.8,
+   122.6,
+   null
+  ],
+  [
+   201.1,
+   "loading_model",
+   46890,
+   23.8,
+   123.7,
+   null
+  ],
+  [
+   204.1,
+   "loading_model",
+   47092,
+   23.8,
+   124.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      124.7,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   207.1,
+   "loading_model",
+   47092,
+   23.8,
+   125.4,
+   null
+  ],
+  [
+   210.2,
+   "loading_model",
+   48472,
+   25.1,
+   127.8,
+   null
+  ],
+  [
+   213.2,
+   "loading_model",
+   48472,
+   25.1,
+   128.7,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      128.7,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   216.2,
+   "loading_model",
+   48472,
+   25.1,
+   129.5,
+   null
+  ],
+  [
+   219.2,
+   "loading_model",
+   49312,
+   25.1,
+   130.7,
+   null
+  ],
+  [
+   222.2,
+   "loading_model",
+   49312,
+   25.1,
+   131.4,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      131.4,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   225.3,
+   "loading_model",
+   52514,
+   25.1,
+   132.6,
+   null
+  ],
+  [
+   228.3,
+   "loading_model",
+   52514,
+   25.1,
+   133.5,
+   null
+  ],
+  [
+   231.3,
+   "loading_model",
+   52514,
+   25.1,
+   134.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      134.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   234.3,
+   "loading_model",
+   52514,
+   26.5,
+   136.7,
+   null
+  ],
+  [
+   237.3,
+   "loading_model",
+   52514,
+   26.5,
+   137.6,
+   null
+  ],
+  [
+   240.3,
+   "loading_model",
+   52514,
+   26.5,
+   138.6,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      138.6,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.1,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   243.4,
+   "loading_model",
+   52516,
+   26.5,
+   139.5,
+   null
+  ],
+  [
+   246.4,
+   "loading_model",
+   52516,
+   26.5,
+   140.2,
+   null
+  ],
+  [
+   249.4,
+   "loading_model",
+   52696,
+   26.5,
+   141.4,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      141.4,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   252.4,
+   "loading_model",
+   52696,
+   26.5,
+   142.3,
+   null
+  ],
+  [
+   255.4,
+   "loading_model",
+   52698,
+   26.5,
+   143.2,
+   null
+  ],
+  [
+   258.5,
+   "loading_model",
+   53978,
+   27.7,
+   145.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      145.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   261.5,
+   "loading_model",
+   53978,
+   27.5,
+   23.2,
+   null
+  ],
+  [
+   264.5,
+   "loading_model",
+   49678,
+   27.4,
+   23.2,
+   null
+  ],
+  [
+   267.5,
+   "loading_model",
+   49680,
+   27.6,
+   23.2,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      23.2,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   270.5,
+   "configuring",
+   57832,
+   28.4,
+   23.2,
+   null
+  ],
+  [
+   273.6,
+   "configuring",
+   58936,
+   28.5,
+   23.3,
+   null
+  ],
+  [
+   276.6,
+   "configuring",
+   60276,
+   28.5,
+   23.3,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      23.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   279.6,
+   "configuring",
+   61596,
+   28.5,
+   23.3,
+   null
+  ],
+  [
+   282.6,
+   "configuring",
+   62916,
+   28.5,
+   23.3,
+   null
+  ],
+  [
+   285.6,
+   "training",
+   67282,
+   29.1,
+   24.4,
+   null,
+   {
+    "shmem_gib": 0.1,
+    "top": [
+     [
+      24.5,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   288.6,
+   "training",
+   67292,
+   29.4,
+   24.7,
+   null
+  ],
+  [
+   291.7,
+   "training",
+   69854,
+   30.1,
+   25.1,
+   null
+  ],
+  [
+   294.7,
+   "training",
+   69854,
+   30.2,
+   25.1,
+   null,
+   {
+    "shmem_gib": 0.2,
+    "top": [
+     [
+      25.1,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.4,
+      33187,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   297.7,
+   "training",
+   69854,
+   30.6,
+   25.1,
+   null
+  ],
+  [
+   300.7,
+   "training",
+   72658,
+   31.4,
+   25.4,
+   null
+  ],
+  [
+   303.7,
+   "training",
+   72658,
+   31.6,
+   25.7,
+   null,
+   {
+    "shmem_gib": 0.4,
+    "top": [
+     [
+      25.7,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33199,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   306.8,
+   "training",
+   72658,
+   31.6,
+   25.7,
+   null
+  ],
+  [
+   309.8,
+   "training",
+   72658,
+   31.7,
+   25.7,
+   null
+  ],
+  [
+   312.8,
+   "training",
+   72658,
+   31.7,
+   25.8,
+   null,
+   {
+    "shmem_gib": 0.4,
+    "top": [
+     [
+      25.8,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33199,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   315.8,
+   "training",
+   72658,
+   31.7,
+   25.8,
+   null
+  ],
+  [
+   318.8,
+   "training",
+   72658,
+   31.7,
+   25.8,
+   null
+  ],
+  [
+   321.9,
+   "training",
+   72658,
+   31.7,
+   25.9,
+   null,
+   {
+    "shmem_gib": 0.4,
+    "top": [
+     [
+      25.9,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33199,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   324.9,
+   "training",
+   72658,
+   31.7,
+   25.9,
+   null
+  ],
+  [
+   327.9,
+   "training",
+   72658,
+   31.8,
+   25.9,
+   null
+  ],
+  [
+   330.9,
+   "training",
+   74720,
+   31.8,
+   26.0,
+   null,
+   {
+    "shmem_gib": 0.4,
+    "top": [
+     [
+      26.0,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33201,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   333.9,
+   "training",
+   74722,
+   32.1,
+   26.3,
+   null
+  ],
+  [
+   337.0,
+   "training",
+   75162,
+   32.4,
+   26.6,
+   null
+  ],
+  [
+   340.0,
+   "training",
+   75258,
+   32.5,
+   26.6,
+   null,
+   {
+    "shmem_gib": 1.0,
+    "top": [
+     [
+      26.6,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   343.0,
+   "training",
+   75830,
+   32.7,
+   26.8,
+   null
+  ],
+  [
+   346.0,
+   "training",
+   75834,
+   32.7,
+   26.8,
+   null
+  ],
+  [
+   349.0,
+   "training",
+   76160,
+   32.8,
+   26.9,
+   null,
+   {
+    "shmem_gib": 1.0,
+    "top": [
+     [
+      26.9,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   352.1,
+   "training",
+   76476,
+   34.0,
+   28.2,
+   null
+  ],
+  [
+   355.1,
+   "training",
+   76980,
+   34.2,
+   28.3,
+   null
+  ],
+  [
+   358.1,
+   "training",
+   77536,
+   34.3,
+   28.3,
+   null,
+   {
+    "shmem_gib": 2.3,
+    "top": [
+     [
+      28.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   361.1,
+   "training",
+   78110,
+   35.6,
+   29.7,
+   null
+  ],
+  [
+   364.1,
+   "training",
+   78454,
+   35.7,
+   29.8,
+   null
+  ],
+  [
+   367.1,
+   "training",
+   78974,
+   35.8,
+   29.8,
+   null,
+   {
+    "shmem_gib": 3.5,
+    "top": [
+     [
+      29.8,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   370.2,
+   "training",
+   79362,
+   37.1,
+   31.1,
+   null
+  ],
+  [
+   373.2,
+   "training",
+   80370,
+   37.3,
+   31.3,
+   null
+  ],
+  [
+   376.2,
+   "training",
+   80370,
+   37.3,
+   31.3,
+   null,
+   {
+    "shmem_gib": 4.8,
+    "top": [
+     [
+      31.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   379.2,
+   "training",
+   80522,
+   38.7,
+   32.6,
+   null
+  ],
+  [
+   382.2,
+   "training",
+   81428,
+   38.8,
+   32.8,
+   null
+  ],
+  [
+   385.3,
+   "training",
+   81636,
+   40.0,
+   34.1,
+   null,
+   {
+    "shmem_gib": 7.3,
+    "top": [
+     [
+      34.1,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   388.3,
+   "training",
+   82030,
+   40.2,
+   34.2,
+   null
+  ],
+  [
+   391.3,
+   "training",
+   82744,
+   40.3,
+   34.2,
+   null
+  ],
+  [
+   394.3,
+   "training",
+   82946,
+   41.1,
+   35.0,
+   null,
+   {
+    "shmem_gib": 8.0,
+    "top": [
+     [
+      35.0,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   397.3,
+   "training",
+   83514,
+   41.7,
+   35.7,
+   null
+  ],
+  [
+   400.4,
+   "training",
+   84062,
+   41.8,
+   35.7,
+   null
+  ],
+  [
+   403.4,
+   "training",
+   84062,
+   41.8,
+   35.7,
+   null,
+   {
+    "shmem_gib": 8.5,
+    "top": [
+     [
+      35.7,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   406.4,
+   "training",
+   84484,
+   43.1,
+   37.0,
+   null
+  ],
+  [
+   409.4,
+   "training",
+   84888,
+   43.3,
+   37.2,
+   null
+  ],
+  [
+   412.4,
+   "training",
+   85380,
+   43.3,
+   37.2,
+   null,
+   {
+    "shmem_gib": 9.8,
+    "top": [
+     [
+      37.2,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      33225,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   415.5,
+   "training",
+   85380,
+   42.8,
+   37.8,
+   null
+  ],
+  [
+   418.5,
+   "training",
+   85956,
+   43.6,
+   38.6,
+   null
+  ],
+  [
+   421.5,
+   "training",
+   86696,
+   43.7,
+   38.7,
+   null,
+   {
+    "shmem_gib": 11.0,
+    "top": [
+     [
+      38.7,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ]
+    ]
+   }
+  ],
+  [
+   424.5,
+   "training",
+   86696,
+   43.7,
+   38.7,
+   null
+  ],
+  [
+   427.5,
+   "training",
+   86696,
+   43.7,
+   38.7,
+   null
+  ],
+  [
+   430.6,
+   "training",
+   87290,
+   45.1,
+   40.1,
+   null,
+   {
+    "shmem_gib": 12.3,
+    "top": [
+     [
+      40.1,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ]
+    ]
+   }
+  ],
+  [
+   433.6,
+   "training",
+   88012,
+   45.2,
+   40.2,
+   null
+  ],
+  [
+   436.6,
+   "training",
+   88012,
+   45.2,
+   40.2,
+   null
+  ],
+  [
+   439.6,
+   "training",
+   88362,
+   46.5,
+   41.5,
+   null,
+   {
+    "shmem_gib": 13.5,
+    "top": [
+     [
+      41.5,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ]
+    ]
+   }
+  ],
+  [
+   442.6,
+   "training",
+   88826,
+   46.7,
+   41.6,
+   null
+  ],
+  [
+   445.6,
+   "training",
+   89330,
+   46.7,
+   41.6,
+   null
+  ],
+  [
+   448.7,
+   "training",
+   89330,
+   46.7,
+   41.7,
+   null,
+   {
+    "shmem_gib": 13.5,
+    "top": [
+     [
+      41.7,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ]
+    ]
+   }
+  ],
+  [
+   451.7,
+   "training",
+   89842,
+   48.0,
+   43.0,
+   null
+  ],
+  [
+   454.7,
+   "training",
+   90108,
+   48.1,
+   43.1,
+   null
+  ],
+  [
+   457.7,
+   "training",
+   90648,
+   48.2,
+   43.1,
+   null,
+   {
+    "shmem_gib": 14.8,
+    "top": [
+     [
+      43.1,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.2,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ]
+    ]
+   }
+  ],
+  [
+   460.7,
+   "training",
+   90648,
+   48.2,
+   43.1,
+   null
+  ],
+  [
+   463.7,
+   "training",
+   90648,
+   48.2,
+   43.1,
+   null
+  ],
+  [
+   466.8,
+   "training",
+   86590,
+   48.4,
+   43.2,
+   null,
+   {
+    "shmem_gib": 14.8,
+    "top": [
+     [
+      43.2,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.4,
+      34281,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   469.8,
+   "training",
+   86592,
+   48.4,
+   43.2,
+   null
+  ],
+  [
+   472.8,
+   "training",
+   91758,
+   48.5,
+   43.2,
+   null
+  ],
+  [
+   475.8,
+   "training",
+   92358,
+   49.2,
+   43.3,
+   null,
+   {
+    "shmem_gib": 14.8,
+    "top": [
+     [
+      43.3,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      34239,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   478.8,
+   "training",
+   92782,
+   49.4,
+   43.4,
+   null
+  ],
+  [
+   481.9,
+   "training",
+   92782,
+   49.4,
+   43.4,
+   null
+  ],
+  [
+   484.9,
+   "training",
+   93766,
+   49.4,
+   43.4,
+   null,
+   {
+    "shmem_gib": 14.8,
+    "top": [
+     [
+      43.4,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      34239,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   487.9,
+   "training",
+   94210,
+   49.4,
+   43.4,
+   null
+  ],
+  [
+   490.9,
+   "training",
+   95274,
+   49.4,
+   43.4,
+   null
+  ],
+  [
+   493.9,
+   "training",
+   96300,
+   49.4,
+   43.4,
+   null,
+   {
+    "shmem_gib": 14.8,
+    "top": [
+     [
+      43.4,
+      31572,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      2.0,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.7,
+      33158,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ],
+     [
+      0.5,
+      34239,
+      "/usr/bin/python3 /usr/local/lib/python3.13/dist-packages/torch/_inductor/compile"
+     ]
+    ]
+   }
+  ],
+  [
+   497.0,
+   "training",
+   96684,
+   49.4,
+   43.4,
+   null
+  ],
+  [
+   500.0,
+   "error",
+   97064,
+   49.7,
+   43.7,
+   null
+  ]
+ ],
+ "metrics": {
+  "job_id": "job_20261127_000632_94873f59",
+  "loss_history": [],
+  "lr_history": [],
+  "step_history": [],
+  "grad_norm_history": [],
+  "grad_norm_step_history": [],
+  "current_loss": null,
+  "current_lr": null,
+  "current_step": null
+ },
+ "log_hits": "ent\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:13:18.731471Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.46}\n{\"timestamp\": \"2026-11-27T00:13:21.750157Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-27T00:13:24.768146Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:13:27.790139Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-27T00:13:30.807902Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:13:33.824994Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.47}\n{\"timestamp\": \"2026-11-27T00:13:36.843486Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:13:39.860230Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.45}\n{\"timestamp\": \"2026-11-27T00:13:42.878418Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:13:45.896650Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:13:48.913658Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:13:51.931383Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:13:54.949309Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.45}\n{\"timestamp\": \"2026-11-27T00:13:57.966360Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:14:00.983825Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:14:04.002951Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T00:14:07.020618Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-27T00:14:10.038614Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:14:13.056734Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:14:16.073789Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.46}\n{\"timestamp\": \"2026-11-27T00:14:19.092614Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:14:22.112169Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.45}\n{\"timestamp\": \"2026-11-27T00:14:25.130260Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:14:28.149092Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-27T00:14:31.168470Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.47}\n{\"timestamp\": \"2026-11-27T00:14:34.187466Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:14:37.206398Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:14:40.226784Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-27T00:14:43.245255Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-27T00:14:46.263438Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T00:14:49.284036Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-27T00:14:52.302228Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n",
+ "output_dir": "/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795738277"
+}
