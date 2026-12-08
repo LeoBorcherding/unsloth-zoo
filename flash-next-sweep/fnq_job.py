@@ -2,12 +2,13 @@
 Runs detached on the VM:  PLAN=a python3 fns_job.py   -> /content/fns/{runs,shots,logs}, progress.jsonl"""
 import json, os, re, subprocess, sys, threading, time, urllib.request, urllib.error
 
-ROOT = "/content/fnq"
+ROOT = os.environ.get("FNQ_ROOT", "/content/fnq")
 RUNS, SHOTS = f"{ROOT}/runs", f"{ROOT}/shots"
-MODEL = "unsloth/Qwen3.8-Flash-Next-FP8"
-ZOO = os.environ.get("ZOO_REF", "git+https://github.com/unslothai/unsloth-zoo@fed7910e129d86a15a2a9481fe8580973eeb6a86")
+MODEL = os.environ.get("FNQ_MODEL", "unsloth/Qwen3.8-Flash-Next-FP8")
+ZOO = os.environ.get("ZOO_REF", "git+https://github.com/unslothai/unsloth-zoo@7d5726f16b0437c9086cd934159cf2ce7d4989b7")
 os.makedirs(RUNS, exist_ok = True); os.makedirs(SHOTS, exist_ok = True)
-BASE = "http://127.0.0.1:%d" % json.load(open("/content/sbx/status.json")).get("port", 8888)
+LOGIN = os.environ.get("FNQ_LOGIN", "/content/sbx/login")
+BASE = os.environ.get("FNQ_BASE") or "http://127.0.0.1:%d" % json.load(open("/content/sbx/status.json")).get("port", 8888)
 
 
 def log(ev):
@@ -33,7 +34,7 @@ TOKEN = [""]
 
 
 def login():
-    u, p = open("/content/sbx/login").read().split()[:2]
+    u, p = open(LOGIN).read().split()[:2]
     req = urllib.request.Request(BASE + "/api/auth/login", method = "POST", data = json.dumps({"username": u, "password": p}).encode(),
                                  headers = {"Content-Type": "application/json"})
     TOKEN[0] = json.loads(urllib.request.urlopen(req, timeout = 60).read())["access_token"]
@@ -67,13 +68,14 @@ def prep():
     subprocess.run([py, "-c", f"from huggingface_hub import snapshot_download as s; s({MODEL!r}, allow_patterns=['*.safetensors','*.json','*.jinja','*.txt','tokenizer*','*.py'])"])
     log({"event": "downloaded", "s": round(time.time() - t)})
     # Studio's opt-in latest-transformers sidecar (Flash-Next needs transformers >= 5.20).
-    backend = "/content/unsloth/studio/backend"
+    backend = os.environ.get("FNQ_BACKEND", "/content/unsloth/studio/backend")
     code = ("import sys; sys.path.insert(0, %r)\nimport json, urllib.request\nimport utils.transformers_latest as tl\n"
             "_f = tl._fetch_remote_model_types\n"
             "tl._fetch_remote_model_types = lambda ref: _f(ref) or (_f(ref[:-2]) if ref.endswith('.0') else None)\n"
             "v = %r or json.load(urllib.request.urlopen('https://pypi.org/pypi/transformers/json', timeout=30))['info']['version']\n"
-            "print(tl.install_latest_transformers(v))" % (backend, os.environ.get("TF_VERSION", "")))
-    for i in range(0):
+            "if %r:\n    tl._fetch_latest_pypi_version = lambda: v; tl.clear_caches()\n"
+            "print(tl.install_latest_transformers(v))" % (backend, os.environ.get("TF_VERSION", "5.24.1"), os.environ.get("TF_VERSION", "5.24.1")))
+    for i in range(5):
         r = subprocess.run([py, "-c", code], capture_output = True, text = True)
         log({"event": "latest-tf", "try": i, "out": (r.stdout + r.stderr)[-500:]})
         if "'success': True" in r.stdout:
@@ -217,6 +219,8 @@ def run(c):
                offload = offload, samples = samples)
     _, m = call("GET", "/api/train/metrics")
     res["metrics"] = m if isinstance(m, dict) else str(m)[:500]
+    res["disk_probe"] = subprocess.run("df -h /content /mnt/* 2>/dev/null; grep -ahiE 'disk tier|spill|UNSLOTH_OFFLOAD|compress|stripe|O_DIRECT|disk_layers' /content/sbx/serve.log | grep -v /api/ | tail -25",
+                                       shell = True, capture_output = True, text = True).stdout[-5000:]
     res["log_hits"] = subprocess.run("grep -ahiE '4-bit|4bit|bnb|16-bit|trainable param|Tokenizing in process|Block Swap|offload|device_map|cpu|disk|meta|max_memory|dispatch' /content/sbx/serve.log | tail -40",
                                      shell = True, capture_output = True, text = True).stdout[-6000:]
     res["output_dir"] = (last or {}).get("output_dir") or newest_output()
@@ -360,6 +364,16 @@ PLANS = {
            dict(id = "t2-ga4-c32", offload = 32, accum = 4), dict(id = "t2-c36-ctx8192", offload = 36, ctx = 8192)],
     "z989": [dict(id = "z989-c32", offload = 32), dict(id = "z989-save-c32", offload = 32, save_steps = 5, post = ["files", "gen", "export"])],
     "r44": [dict(id = "r44-c32", offload = 32)],
+    "La": [dict(id = "L-c32", offload = 32), dict(id = "L-c36", offload = 36), dict(id = "L-c40", offload = 40),
+           dict(id = "L-c44", offload = 44), dict(id = "L-c36-bs2", offload = 36, bs = 2),
+           dict(id = "L-c36-ctx4096", offload = 36, ctx = 4096), dict(id = "L-long-c40", offload = 40, steps = 100, cutoff = 75 * 60)],
+    "Lb": [dict(id = "L-q-off", offload = 0, **Q), dict(id = "L-q-c16", offload = 16, **Q), dict(id = "L-q-c24", offload = 24, **Q),
+           dict(id = "L-q-c40", offload = 40, **Q), dict(id = "L-q-c16-bs2", offload = 16, bs = 2, **Q),
+           dict(id = "L-q-c16-ctx4096", offload = 16, ctx = 4096, **Q),
+           dict(id = "L-save-q-c16", offload = 16, save_steps = 5, post = ["files", "gen", "export"], **Q)],
+    "Ld": [dict(id = "L-disk-c40", offload = 40, steps = 5, cutoff = 90 * 60), dict(id = "L-disk-q-c40", offload = 40, steps = 5, cutoff = 90 * 60, **Q),
+           dict(id = "L-disk-c44", offload = 44, steps = 5, cutoff = 90 * 60), dict(id = "L-disk-q-c48", offload = 48, steps = 5, cutoff = 90 * 60, **Q),
+           dict(id = "L-disk-c48", offload = 48, steps = 5, cutoff = 120 * 60)],
     "smain": [dict(id = "smain-c36", offload = 36)],
     "g": [dict(id = "g-c36", offload = 36), dict(id = "g-q-c40", offload = 40, **Q), dict(id = "g-q-c32", offload = 32, **Q)],
     "c": [dict(id = "q-c32", offload = 32, **Q), dict(id = "q-c40", offload = 40, **Q),
