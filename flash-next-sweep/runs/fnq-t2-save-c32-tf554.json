@@ -1,0 +1,364 @@
+{
+ "id": "t2-save-c32",
+ "cfg": {
+  "steps": 10,
+  "id": "t2-save-c32",
+  "offload": 32,
+  "save_steps": 5,
+  "post": [
+   "files",
+   "gen",
+   "export"
+  ]
+ },
+ "start_http": 200,
+ "start_resp": {
+  "job_id": "job_20261127_010533_e5888119",
+  "status": "queued",
+  "message": "Training job queued and starting in subprocess",
+  "error": null,
+  "error_code": null
+ },
+ "status": "error",
+ "error": "`unsloth/Qwen3.8-Flash-Next-FP8` is not supported yet in `transformers==5.5.4`.\nPlease update transformers via `pip install --upgrade transformers` and try again.",
+ "message": "Loading text model... Qwen3.8-Flash-Next-FP8",
+ "warnings": [],
+ "phases_at_s": {
+  "configuring": 5,
+  "loading_model": 20,
+  "training": 26,
+  "error": 50
+ },
+ "elapsed_s": 84,
+ "peak_gpu_mib": 1480,
+ "peak_host_used_gib": 8.8,
+ "peak_proc_rss_gib": 2.3,
+ "host_total_gib": 176.9,
+ "median_step_s": null,
+ "steps_seen": 0,
+ "offload": null,
+ "samples": [
+  [
+   4.6,
+   "configuring",
+   783,
+   5.0,
+   1.9,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      1.9,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.6,
+      51214,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   7.6,
+   "configuring",
+   783,
+   5.2,
+   1.9,
+   null
+  ],
+  [
+   10.7,
+   "configuring",
+   783,
+   5.1,
+   1.9,
+   null
+  ],
+  [
+   13.7,
+   "configuring",
+   783,
+   5.2,
+   1.9,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      1.9,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.6,
+      51214,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      0.5,
+      51308,
+      "/usr/bin/python3 -c \nimport sys, os\nos.environ[\"TOKENIZERS_PARALLELISM\"] = \"fals"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ]
+    ]
+   }
+  ],
+  [
+   16.7,
+   "configuring",
+   783,
+   5.0,
+   1.9,
+   null
+  ],
+  [
+   19.7,
+   "loading_model",
+   818,
+   5.4,
+   1.9,
+   null
+  ],
+  [
+   22.7,
+   "loading_model",
+   1480,
+   6.0,
+   1.9,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      1.9,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      1.9,
+      51214,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   25.8,
+   "training",
+   1480,
+   6.2,
+   2.1,
+   null
+  ],
+  [
+   28.8,
+   "loading_model",
+   1480,
+   6.2,
+   2.1,
+   null
+  ],
+  [
+   31.8,
+   "loading_model",
+   1480,
+   6.3,
+   2.2,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.2,
+      51214,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      1.9,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ],
+  [
+   34.8,
+   "training",
+   1480,
+   6.9,
+   2.3,
+   null
+  ],
+  [
+   37.8,
+   "training",
+   1480,
+   7.4,
+   2.2,
+   null
+  ],
+  [
+   40.8,
+   "training",
+   1480,
+   7.8,
+   2.3,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.4,
+      51214,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      1.9,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      1.9,
+      51462,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      1.9,
+      51464,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ]
+    ]
+   }
+  ],
+  [
+   43.9,
+   "training",
+   1480,
+   8.3,
+   2.3,
+   null
+  ],
+  [
+   46.9,
+   "training",
+   1480,
+   8.8,
+   2.2,
+   null
+  ],
+  [
+   49.9,
+   "error",
+   1478,
+   6.3,
+   2.2,
+   null,
+   {
+    "shmem_gib": 0.0,
+    "top": [
+     [
+      2.2,
+      51214,
+      "/usr/bin/python3 -Wignore:::pip._internal.cli.base_command -c from multiprocessi"
+     ],
+     [
+      1.9,
+      840,
+      "python3 /content/sbx/serve.py"
+     ],
+     [
+      0.1,
+      221,
+      "/usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport=\"ipc\" --ip=17"
+     ],
+     [
+      0.1,
+      769,
+      "/usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/"
+     ]
+    ]
+   }
+  ]
+ ],
+ "metrics": {
+  "job_id": "job_20261127_010533_e5888119",
+  "loss_history": [],
+  "lr_history": [],
+  "step_history": [],
+  "grad_norm_history": [],
+  "grad_norm_step_history": [],
+  "current_loss": null,
+  "current_lr": null,
+  "current_step": null
+ },
+ "log_hits": " 0.52}\n{\"timestamp\": \"2026-11-27T01:06:02.349843Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-27T01:06:05.368931Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-27T01:06:08.388600Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.56}\n{\"timestamp\": \"2026-11-27T01:06:11.406083Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.46}\n{\"timestamp\": \"2026-11-27T01:06:14.424592Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T01:06:17.444526Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T01:06:20.462311Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-27T01:06:21.867640Z\", \"level\": \"info\", \"event\": \"Using device_map='sequential' (1 GPU(s) visible)\"}\n{\"timestamp\": \"2026-11-27T01:06:22.154475Z\", \"level\": \"error\", \"event\": \"Error loading model: `unsloth/Qwen3.8-Flash-Next-FP8` is not supported yet in `transformers==5.5.4`.\\nPlease update transformers via `pip install --upgrade transformers` and try again.\", \"exception\": \"Traceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/configuration_auto.py\\\", line 1514, in from_pretrained\\n    config_class = CONFIG_MAPPING[config_dict[\\\"model_type\\\"]]\\n                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/configuration_auto.py\\\", line 1214, in __getitem__\\n    raise KeyError(key)\\nKeyError: 'qwen4_exp'\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/content/unsloth/unsloth/models/loader.py\\\", line 1609, in from_pretrained\\n    model_config = _memo_config_probe(\\n        AutoConfig.from_pretrained,\\n    ...<4 lines>...\\n        local_files_only = local_files_only,\\n    )\\n  File \\\"/content/unsloth/unsloth/models/loader_utils.py\\\", line 1908, in _memo_config_probe\\n    result = loader(model_name, **kwargs)\\n  File \\\"/content/unsloth/unsloth/import_fixes.py\\\", line 13459, in from_pretrained\\n    return original(cls, pretrained_model_name_or_path, *args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/import_fixes.py\\\", line 13399, in from_pretrained\\n    return original(cls, pretrained_model_name_or_path, *args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/import_fixes.py\\\", line 4458, in from_pretrained\\n    result = original_func(cls, pretrained_model_name_or_path, *args, **kwargs)\\n  File \\\"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/configuration_auto.py\\\", line 1516, in from_pretrained\\n    raise ValueError(\\n    ...<8 lines>...\\n    )\\nValueError: The checkpoint you are trying to load has model type `qwen4_exp` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.\\n\\nYou can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/content/unsloth/studio/backend/core/training/trainer.py\\\", line 1574, in load_model\\n    self.model, self.tokenizer = FastLanguageModel.from_pretrained(\\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model_name = lookup_name,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<11 lines>...\\n        **self._offload_load_kwargs(device_map),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/content/unsloth/unsloth/models/tp_env.py\\\", line 258, in wrapper\\n    out = from_pretrained(*args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/models/tp_env.py\\\", line 161, in from_pretrained\\n    return fn(*args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/models/fsdp2_load.py\\\", line 252, in wrapper\\n    return loader(*args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/tokenizers_v1.py\\\", line 654, in _wrapper\\n    result = fn(*args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/models/loader_utils.py\\\", line 5357, in _wrapper\\n    return finish(fn(*args, **kwargs))\\n                  ~~^^^^^^^^^^^^^^^^^\\n  File \\\"/content/unsloth/unsloth/models/mistral_format.py\\\", line 692, in _wrapper\\n    return fn(*args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/models/fp8_to_nf4.py\\\", line 100, in _wrapper\\n    return fn(*args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/models/loader_utils.py\\\", line 1839, in _wrapper\\n    return fn(*args, **kwargs)\\n  File \\\"/content/unsloth/unsloth/models/loader.py\\\", line 1631, in from_pretrained\\n    raise ValueError(\\n    ...<2 lines>...\\n    )\\nValueError: `unsloth/Qwen3.8-Flash-Next-FP8` is not supported yet in `transformers==5.5.4`.\\nPlease update transformers via `pip install --upgrade transformers` and try again.\"}\n|         **self._offload_load_kwargs(device_map),\n{\"timestamp\": \"2026-11-27T01:06:23.480232Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n",
+ "output_dir": null,
+ "files": {
+  "listing": "du: cannot access 'None': No such file or directory\n"
+ },
+ "gen": {
+  "crash": "IndexError('list index out of range')"
+ },
+ "export": {
+  "checkpoint": null,
+  "gpu_before": 783,
+  "load": [
+   422,
+   "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"checkpoint_path\"],\"msg\":\"Input should be a valid string\",\"input\":null}]}"
+  ],
+  "load_s": 0,
+  "export_lora_gguf": [
+   400,
+   "{\"detail\":\"No export subprocess running. Load a checkpoint first.\"}"
+  ],
+  "export_s": 0,
+  "peak_gpu_mib": 0,
+  "files": "",
+  "logs": "{'entries': [], 'cursor': 0, 'active': False}",
+  "cleanup": [
+   200,
+   {
+    "success": true,
+    "message": "Memory cleanup completed successfully",
+    "details": null
+   }
+  ]
+ }
+}

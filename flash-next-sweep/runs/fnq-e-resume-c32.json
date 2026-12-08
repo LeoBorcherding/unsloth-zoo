@@ -1,0 +1,45 @@
+{
+ "id": "e-resume-c32",
+ "cfg": {
+  "steps": 20,
+  "id": "e-resume-c32",
+  "offload": 32,
+  "save_steps": 5,
+  "resume_of": "e-save-c32",
+  "post": [
+   "files"
+  ]
+ },
+ "start_http": 400,
+ "start_resp": "{\"detail\":\"Resume checkpoint must belong to a stopped or errored run with complete saved trainer state.\"}",
+ "status": null,
+ "error": null,
+ "message": null,
+ "warnings": null,
+ "phases_at_s": {},
+ "elapsed_s": 34,
+ "peak_gpu_mib": 0,
+ "peak_host_used_gib": 0,
+ "peak_proc_rss_gib": 0,
+ "host_total_gib": 176.9,
+ "median_step_s": null,
+ "steps_seen": 0,
+ "offload": null,
+ "samples": [],
+ "metrics": {
+  "job_id": "job_20261126_225623_f3fb0aab",
+  "loss_history": [],
+  "lr_history": [],
+  "step_history": [],
+  "grad_norm_history": [],
+  "grad_norm_step_history": [],
+  "current_loss": null,
+  "current_lr": null,
+  "current_step": null
+ },
+ "log_hits": "200, \"process_time_ms\": 0.62}\nUnsloth: offload_layers pinned 62.1 of 79.5 GiB of host memory; the rest is copied from pageable memory, several times slower. Free host RAM or lower offload_layers for full speed.\n{\"timestamp\": \"2026-11-26T23:10:07.536111Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.61}\n\u001f[unsloth.import_fixes|WARNING]Unsloth: This torchao no longer ships LinearActivationQuantizedTensor, which peft's torchao LoRA dispatcher imports to run one isinstance check (cannot import name 'LinearActivationQuantizedTensor' from 'torchao.quantization' (/usr/local/lib/python3.13/dist-packages/torchao/quantization/__init__.py)), so that dispatcher raised for every LoRA layer. Unsloth now runs the same check against the subclasses this torchao does ship (AffineQuantizedTensor), so weights of those types still get peft's torchao LoRA layer and everything else gets an ordinary one. Only weights of the removed subclass cannot be matched; install `torchao<0.18` if you need those.\n{\"timestamp\": \"2026-11-26T23:10:10.556258Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.62}\n{\"timestamp\": \"2026-11-26T23:10:13.576334Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.65}\n{\"timestamp\": \"2026-11-26T23:10:16.594410Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.55}\n{\"timestamp\": \"2026-11-26T23:10:19.614528Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.61}\nUnsloth: Offloading embeddings to RAM to save 1.18 GB.\n{\"timestamp\": \"2026-11-26T23:10:21.860781Z\", \"level\": \"info\", \"event\": \"Tokenizing in process: Block Swap keeps offloaded layers in host RAM, which a fork would duplicate\\n\"}\n{\"timestamp\": \"2026-11-26T23:10:22.631928Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-26T23:10:25.654457Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-26T23:10:28.678973Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.61}\n{\"timestamp\": \"2026-11-26T23:10:31.696063Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.45}\n    |  \"-____-\"     Trainable parameters = 2,781,315,072 of 51,209,388,336 (5.43% trained)\n{\"timestamp\": \"2026-11-26T23:10:34.714064Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-26T23:10:37.733722Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-26T23:10:40.753007Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-26T23:10:43.771249Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.45}\n{\"timestamp\": \"2026-11-26T23:10:46.791840Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-26T23:10:49.810659Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-26T23:10:52.829718Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.58}\n{\"timestamp\": \"2026-11-26T23:10:55.849639Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-26T23:10:58.868338Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.52}\n{\"timestamp\": \"2026-11-26T23:11:01.886015Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.49}\n{\"timestamp\": \"2026-11-26T23:11:04.905511Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.46}\n{\"timestamp\": \"2026-11-26T23:11:07.927305Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-26T23:11:10.945707Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.53}\n{\"timestamp\": \"2026-11-26T23:11:13.965888Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.5}\n{\"timestamp\": \"2026-11-26T23:11:16.985210Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-26T23:11:20.004476Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n{\"timestamp\": \"2026-11-26T23:11:23.024257Z\", \"level\": \"info\", \"event\": \"request_completed\", \"method\": \"GET\", \"path\": \"/api/train/offload\", \"status_code\": 200, \"process_time_ms\": 0.51}\n",
+ "output_dir": "/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795734621",
+ "files": {
+  "listing": "8.0K\t/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795734621\n/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795734621\n/root/.unsloth/studio/outputs/unsloth_Qwen3.8-Flash-Next-FP8_1795734621/unsloth_row_bound.json\n"
+ }
+}
