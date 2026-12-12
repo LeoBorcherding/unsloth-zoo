@@ -191,7 +191,14 @@ def _rocm10_installation_lines(detected_major_minor):
         gfx = None
     extra = f"device-{gfx or 'gfxXXXX'}"
     torch_v, vision_v, audio_v = _ROCM10_TORCH_SET
-    lines = [
+    lines = []
+    if sys.version_info < (3, 10):
+        # whl-next has cp310-cp314 wheels only for this set (Linux and Windows).
+        lines.append(
+            f"AMD's ROCm 10 wheels need Python 3.10 or newer; this is Python "
+            f"{sys.version_info[0]}.{sys.version_info[1]}, so create a 3.10+ environment first."
+        )
+    lines += [
         "PyTorch for ROCm 10 comes from AMD's whl-next index (pytorch.org has no ROCm 10 wheels). Try:",
         f'uv pip install "torch[{extra}]=={torch_v}" "torchvision[{extra}]=={vision_v}" '
         f'"torchaudio=={audio_v}" --index-url {_ROCM_WHL_NEXT_URL} --upgrade --force-reinstall',

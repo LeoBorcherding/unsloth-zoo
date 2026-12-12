@@ -50,6 +50,14 @@ def test_another_rocm10_minor_gets_the_10_1_set_and_says_so(monkeypatch):
     assert "rocminfo" in hint and "ROCm 10.1" in hint, hint
 
 
+@pytest.mark.parametrize("version, warned", [((3, 9, 18), True), ((3, 10, 0), False), ((3, 14, 0), False)])
+def test_python_below_3_10_is_told_the_wheels_need_3_10(monkeypatch, version, warned):
+    monkeypatch.setattr(device_type.sys, "version_info", version)
+    hint = _hint(monkeypatch, "10.1", gfx = "gfx1201")
+    assert ("need Python 3.10 or newer" in hint) is warned, hint
+    assert '"torch[device-gfx1201]==2.14.0+rocm10.1.0"' in hint, hint
+
+
 def test_a_rocm7_host_keeps_the_pytorch_org_hint(monkeypatch):
     hint = _hint(monkeypatch, "7.2")
     assert "--index-url https://download.pytorch.org/whl/rocm7.2/" in hint, hint
