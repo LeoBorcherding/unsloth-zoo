@@ -563,13 +563,15 @@ if not _SKIP_GPU_INIT:
             os.environ.setdefault("TORCH_BLAS_PREFER_HIPBLASLT", "0")
             os.environ.setdefault("TORCH_BLAS_PREFER_CUBLASLT", "0")
             os.environ.setdefault("DISABLE_ADDMM_HIP_LT", "1")
+        _rocblas_env = _rocm_blas.rocblas_env_defaults(_rocm_arch, _backend)
+        os.environ.update({k: v for k, v in _rocblas_env.items() if k not in os.environ})
         if _backend == "rocblas" and _sys.platform != "win32" and _torch is not None:
             _rocm_blas.set_blas_backend(_torch, "rocblas")
         elif _backend == "hipblaslt" and _torch is not None:
             _rocm_blas.ROCM_BLAS_STATE["applied"] = _rocm_blas.set_blas_backend(_torch, "hipblaslt")
             if not _rocm_blas.ROCM_BLAS_STATE["applied"]:
                 _rocm_blas._warn_not_applied("hipblaslt")
-        del _torch, _rocm_arch, _sys, _rocm_blas, _backend, _user_wants_lt
+        del _torch, _rocm_arch, _sys, _rocm_blas, _backend, _user_wants_lt, _rocblas_env
     del remove_expandable_segments, delete_key, IS_HIP_RUNTIME, IS_TORCH_2_10_OR_NEWER, IS_WSL_OR_WINDOWS, IS_TORCH_ROCM_BUILD, major_torch, minor_torch, torch_version, torch_version_raw, importlib_version, find_spec
     del clean_expandable_segments_value
     del expandable_segments_unsupported, EXPANDABLE_SEGMENTS_UNSUPPORTED

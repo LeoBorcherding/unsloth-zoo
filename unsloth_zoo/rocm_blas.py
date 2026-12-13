@@ -45,6 +45,8 @@ __all__ = [
     "set_blas_backend",
     "apply_training_blas_backend",
     "ROCM_BLAS_STATE",
+    "ROCBLAS_TENSILE_ARCHES",
+    "rocblas_env_defaults",
 ]
 
 ENV = "UNSLOTH_ROCM_PREFER_ROCBLAS"
@@ -58,6 +60,9 @@ RDNA_ARCHES = frozenset({
 # Measured archs only; widen with evidence.
 HIPBLASLT_TRAINING_ARCHES = frozenset({"gfx1151"})
 HIPBLASLT_TRAINING_MIN_HIP = (7, 13)
+# rocBLAS itself defaults to hipBLASLt on gfx12 unless ROCBLAS_USE_HIPBLASLT=0, so a torch-level rocBLAS choice
+# still runs hipBLASLt Tensile kernels there. gfx1200: those fault in QLoRA backward (unsloth#18403).
+ROCBLAS_TENSILE_ARCHES = frozenset({"gfx1200"})
 # user_pinned is read before the import block's own TORCH_BLAS_PREFER_* setdefaults.
 ROCM_BLAS_STATE = {}
 
@@ -89,6 +94,13 @@ def import_backend(arch, environ = None):
     if arch not in RDNA_ARCHES or _user_pinned(environ):
         return None
     return "hipblaslt" if prefer_rocblas_flag(environ) is False else "rocblas"
+
+
+def rocblas_env_defaults(arch, backend):
+    """Env setdefaults that make an import-time rocBLAS choice run rocBLAS's own Tensile kernels."""
+    if backend == "rocblas" and arch in ROCBLAS_TENSILE_ARCHES:
+        return {"ROCBLAS_USE_HIPBLASLT": "0"}
+    return {}
 
 
 def _version_at_least(version, minimum):
