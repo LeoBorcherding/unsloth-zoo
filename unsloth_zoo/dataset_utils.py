@@ -426,18 +426,29 @@ def get_chat_template_parts(tokenizer):
             # A field the template ignores renders no reasoning and proves nothing.
             if pos != -1 and (i == 0 or "rZ9" in after) and not after.startswith(scaffold):
                 response_part = header
-                # Keep a prefilled open tag (Qwen4 "<think>") out of the loss when every assistant
-                # turn starts with it, plain or reasoning; templates stripping it from history
-                # (Qwen3-Thinking) fail this and keep the bare header.
+                # Keep the opener the generation prompt prefills (Qwen4 "<think>", Qwen3.8 "<think>\n") out of
+                # the loss when every assistant turn starts with it, plain or reasoning, and its tokens match
+                # every turn. Not prefilled: the model writes it, so it stays trained. Templates stripping it
+                # from history (Qwen3-Thinking) fail this and keep the bare header.
                 opener = f"<{tag}>"
-                if scaffold.startswith(opener) and i > 0:
+                _hp = _gen_on.rfind(header)
+                prefill = _gen_on[_hp + len(header):] if _hp != -1 else ""
+                if scaffold.startswith(opener) and i > 0 and prefill.startswith(opener):
                     try:
-                        reasoned_full = render([{"role": "user", "content": uwrap(U)},
-                                                {"role": "assistant", **reasoned}] * 3, False)
-                        if all(text.count(header) == 3 and all(
-                            text.startswith(opener, s + len(header)) for s in starts(text, header))
-                            for text in (full, reasoned_full)):
-                            response_part = header + opener
+                        texts = (full, render([{"role": "user", "content": uwrap(U)},
+                                               {"role": "assistant", **reasoned}] * 3, False))
+                        rows = [tok(t, add_special_tokens = False).input_ids for t in texts]
+                        def opens_every_turn(cand):
+                            if not all(t.count(header) == 3 and all(
+                                t.startswith(cand, s + len(header)) for s in starts(t, header)) for t in texts):
+                                return False
+                            core = _find_common_token_ids(header + cand, tok, True)[0]
+                            return bool(core) and all(sum(r[k : k + len(core)] == core
+                                for k in range(len(r) - len(core) + 1)) == 3 for r in rows)
+                        for cand in dict.fromkeys((prefill, prefill.rstrip(), opener)):
+                            if cand.startswith(opener) and opens_every_turn(cand):
+                                response_part = header + cand
+                                break
                     except Exception:
                         pass
                 break
