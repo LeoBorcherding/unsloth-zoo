@@ -433,7 +433,7 @@ def get_chat_template_parts(tokenizer):
                 opener = f"<{tag}>"
                 _hp = _gen_on.rfind(header)
                 prefill = _gen_on[_hp + len(header):] if _hp != -1 else ""
-                if scaffold.startswith(opener) and i > 0 and prefill.startswith(opener):
+                if scaffold.startswith(opener) and prefill.startswith(opener):
                     try:
                         texts = (full, render([{"role": "user", "content": uwrap(U)},
                                                {"role": "assistant", **reasoned}] * 3, False))
