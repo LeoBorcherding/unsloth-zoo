@@ -124,7 +124,7 @@ _GPU_LOADER_KWARGS_REFUSED = {
     "qat_scheme": "qat_scheme (quantization aware training) is not supported on the CPU backend",
     "auto_model": "auto_model is not supported on the CPU backend, which loads AutoModelForCausalLM",
     "user_config": "user_config is not supported on the CPU backend",
-    "target_parameters": "target_parameters is not supported on the CPU backend",
+    "target_parameters": "target_parameters is a get_peft_model option, not a from_pretrained one",
 }
 
 
@@ -1622,10 +1622,14 @@ class FastCPUModel:
         if "qat_scheme" in kwargs:
             _pop_gpu_loader_kwargs({"qat_scheme": kwargs["qat_scheme"]})
         lora_dtype = _cpu_lora_dtype(kwargs.pop("lora_dtype", None))
+        # PEFT 0.18 - 0.20 read the layer index as group(1), so a group in the pattern crashes them.
+        layers_pattern = _non_capturing_layers_pattern(layers_pattern)
         if isinstance(model, PeftModel):
             # Reloaded LoRA checkpoint: a second get_peft_model would reset the saved adapter weights.
             _print("this model already has LoRA adapters, keeping them.")
             return model
+        # The caller's projection names, before any remap: they decide whether stacked experts are trained too.
+        requested_targets = _DEFAULT_TARGET_MODULES if target_modules is None else target_modules
         # A model built by the caller (not through from_pretrained) may have imported its modeling module since.
         from . import runtime as _runtime
         _runtime.apply_cpu_security_patches()
@@ -1673,6 +1677,26 @@ class FastCPUModel:
             target_modules = _with_fused_projections(list(target_modules), leaf_names)
         attention = kwargs.get("finetune_attention_modules", True)
         mlp = kwargs.get("finetune_mlp_modules", True)
+        if kwargs.get("target_parameters") is None and mlp and kwargs.get("finetune_language_layers", True):
+            layer_filter = [layers_to_transform] if isinstance(layers_to_transform, int) and \
+                not isinstance(layers_to_transform, bool) else (layers_to_transform or None)
+            replicated = bool(kwargs.get("layer_replication")) and layer_filter is not None
+            expert_parameters = _moe_expert_target_parameters(
+                model, requested_targets, None if replicated else layer_filter, layers_pattern,
+                kwargs.get("exclude_modules"))
+            blockers = ([f"lora_dropout = {lora_dropout}"] if lora_dropout else []) + \
+                [f"{key} = {kwargs[key]!r}" for key in _PARAM_WRAPPER_BLOCKERS if kwargs.get(key)]
+            if init_lora_weights not in (True, False, "gaussian") or loftq_config is not None:
+                blockers.append(f"init_lora_weights = {init_lora_weights!r}")
+            if replicated:
+                blockers.append("layer_replication with layers_to_transform")
+            if expert_parameters and blockers:
+                _print(f"{', '.join(blockers)} cannot apply to the stacked MoE expert weights "
+                       f"{expert_parameters} (PEFT target_parameters), so they will NOT be trained. Drop "
+                       f"{'it' if len(blockers) == 1 else 'them'} to train the experts too.")
+            elif expert_parameters:
+                kwargs["target_parameters"] = expert_parameters
+                _print(f"MoE model: enabling LoRA on the stacked expert weights {expert_parameters}.")
         if not attention and not mlp and target_modules != "all-linear":
             raise RuntimeError(
                 "Unsloth: No modules to finetune - please select to finetune the attention and/or the mlp modules!"
@@ -1732,6 +1756,8 @@ class FastCPUModel:
         _install_wrapped_linear_lora(model)
         peft_model = get_peft_model(model, config)
         _portable_wrapped_linear_targets(peft_model)
+        if mlp:
+            _warn_frozen_expert_stacks(peft_model, requested_targets)
         _frozen_bf16_for(peft_model, training = True)  # after PEFT froze the base weights
         if lora_dtype is not None:
             model_dtype = _model_dtype(model)
@@ -1862,6 +1888,44 @@ def _train_added_token_rows(model, modules_to_save, target_modules, trainable_to
     return full, None, ensure_weight_tying
 
 
+def _non_capturing_pattern(pattern):
+    """`pattern` with each capturing group made non-capturing; the same names match. None if it cannot be."""
+    out, i, in_class = [], 0, False
+    while i < len(pattern):
+        c = pattern[i]
+        if c == "\\":
+            if not in_class and pattern[i + 1 : i + 2].isdigit():
+                return None  # a backreference needs its group
+            out.append(pattern[i : i + 2])
+            i += 2
+            continue
+        if in_class:
+            in_class = c != "]" or out[-1] == "[" or out[-2:] == ["[", "^"]  # a leading ] is literal
+        elif c == "[":
+            in_class = True
+        elif c == "(" and pattern[i + 1 : i + 2] != "?":
+            c = "(?:"
+        elif pattern.startswith("(?P<", i):
+            return None  # a named group may be referenced by (?P=name)
+        out.append(c)
+        i += 1
+    rewritten = "".join(out)
+    try:
+        return rewritten if re.compile(rewritten).groups == 0 else None
+    except re.error:
+        return None
+
+
+def _non_capturing_layers_pattern(layers_pattern):
+    patterns = [layers_pattern] if isinstance(layers_pattern, str) else layers_pattern
+    if not isinstance(patterns, (list, tuple)) or not all(isinstance(p, str) for p in patterns):
+        return layers_pattern
+    rewritten = [_non_capturing_pattern(p) for p in patterns]
+    if any(r is None for r in rewritten):
+        return layers_pattern
+    return rewritten[0] if isinstance(layers_pattern, str) else type(layers_pattern)(rewritten)
+
+
 def _cpu_layer_targets(model, targets, layers, pattern):
     if targets.lower() == "all-linear":
         from peft import LoraConfig
@@ -1876,21 +1940,97 @@ def _cpu_layer_targets(model, targets, layers, pattern):
 
     patterns = [pattern] if isinstance(pattern, str) else list(pattern or [])
     # Like FastModel, match the first numbered layer, not a nested expert index.
-    selectors = [re.compile(rf"(?:^|.*?\.){p}\.(\d+)\.") for p in patterns if p]
+    selectors = [re.compile(rf"(?:^|.*?\.)(?:{p})\.(?P<idx>\d+)\.") for p in patterns if p]
     if not selectors:
-        selectors = [re.compile(r".*?\.[^.]*\.(\d+)\.")]
+        selectors = [re.compile(r".*?\.[^.]*\.(?P<idx>\d+)\.")]
     selected = []
     for name, _ in model.named_modules():
         if name and matches(name):
             for selector in selectors:
                 match = selector.match(name)
                 if match:
-                    if int(match.group(1)) in layers:
+                    if int(match.group("idx")) in layers:
                         selected.append(name)
                     break
     if not selected:
         raise ValueError("Unsloth: no LoRA targets match the requested layers_to_transform.")
     return selected
+
+
+_MOE_MLP_LEAVES = frozenset(("gate_proj", "up_proj", "down_proj", "gate_up_proj"))
+_PARAM_WRAPPER_BLOCKERS = ("use_dora", "lora_bias", "fan_in_fan_out", "velora_config", "kasa_config",
+                           "alora_invocation_tokens", "arrow_config", "monteclora_config", "use_bdlora")
+
+
+def _moe_expert_target_parameters(model, requested, layers = None, pattern = None, exclude_modules = None):
+    """target_parameters for stacked expert weights named by requested MLP leaves; target_modules cannot reach them."""
+    regex = requested if isinstance(requested, str) and requested not in _MOE_MLP_LEAVES else None
+    if isinstance(requested, str):
+        requested = [] if regex else [requested]
+    wanted = {t for t in requested or () if isinstance(t, str) and t in _MOE_MLP_LEAVES}
+    if not wanted and not regex:
+        return None
+    leaves = []
+    if wanted & {"gate_proj", "up_proj", "gate_up_proj"}:
+        leaves.append("gate_up_proj")
+    if "down_proj" in wanted:
+        leaves.append("down_proj")
+    stacked = {}
+    for module_name, module in model.named_modules():
+        if isinstance(module, torch.nn.Linear) or module_name.rsplit(".", 1)[-1] != "experts":
+            continue
+        for param_name, param in module.named_parameters(recurse = False):
+            # Packed / low-bit stacks (GGUF blocks, fp8) cannot take a ParamWrapper delta.
+            if param.dim() >= 3 and param.is_floating_point() and not _is_low_bit_float(param.dtype):
+                stacked.setdefault(param_name, []).append((module_name, param_name))
+    if regex:
+        return None  # PEFT may still reach them (its own MoE conversion); _warn_frozen_expert_stacks checks after
+    if "gate_up_proj" in leaves and "gate_up_proj" not in stacked:
+        leaves.remove("gate_up_proj")
+        leaves[:0] = [leaf for leaf in ("gate_proj", "up_proj")
+                      if leaf in stacked and (leaf in wanted or "gate_up_proj" in wanted)]
+    selectors = None
+    if layers is not None:
+        patterns = [pattern] if isinstance(pattern, str) else list(pattern or [])
+        selectors = [re.compile(rf"(?:^|.*?\.)(?:{p})\.(?P<idx>\d+)\.") for p in patterns if p] or \
+            [re.compile(r".*?\.[^.]*\.(?P<idx>\d+)\.")]
+    kept, skipped = [], False
+    for leaf in leaves:
+        for module_name, param_name in stacked.get(leaf, ()):
+            if exclude_modules and (_lora_targets(exclude_modules, module_name) or
+                                    _lora_targets(exclude_modules, f"{module_name}.{param_name}")):
+                skipped = True
+                continue
+            if selectors is not None:
+                match = next((m for m in (s.match(module_name + ".") for s in selectors) if m), None)
+                if match is None or int(match.group("idx")) not in layers:
+                    skipped = True
+                    continue
+            kept.append((module_name, param_name))
+    # Suffix form (as on GPU) unless a filter dropped stacks: PEFT matches by suffix, so the dropped ones would return.
+    out = [f"{m}.{p}" if skipped else ".".join(m.split(".")[-2:] + [p]) for m, p in kept]
+    return list(dict.fromkeys(out)) or None
+
+
+def _warn_frozen_expert_stacks(peft_model, requested):
+    if not isinstance(requested, str) or requested in _MOE_MLP_LEAVES:
+        return
+    if not re.search(r"gate|up_proj|down|mlp|expert|all-linear", requested):
+        return
+    from peft.tuners.lora.layer import ParamWrapper
+    stacked, wrapped = {}, set()
+    for name, module in peft_model.named_modules():
+        if isinstance(module, ParamWrapper):
+            wrapped.add((id(module.get_base_layer()), module.parameter_name))
+        elif ".experts" in f".{name}" and not isinstance(module, torch.nn.Linear):
+            for n, p in module.named_parameters(recurse = False):
+                if p.dim() >= 3:
+                    stacked[(id(module), n)] = n
+    frozen = sorted({n for key, n in stacked.items() if key not in wrapped})
+    if frozen:
+        _print(f"target_modules = {requested!r} does not reach the stacked MoE expert weights {frozen}, so they "
+               "will NOT be trained. Pass a list such as ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', "
+               "'up_proj', 'down_proj'] to train them.")
 
 
 def _with_fused_projections(target_modules, leaf_names):
@@ -2021,6 +2161,8 @@ def _portable_wrapped_linear_targets(peft_model):
             lora = getattr(module, "lora_A", None), getattr(module, "lora_embedding_A", None)
             if not hasattr(module, "base_layer") or not any(hasattr(d, "keys") and adapter_name in d for d in lora):
                 continue
+            if hasattr(module, "parameter_name"):
+                continue  # PEFT ParamWrapper (stacked experts): reloaded via target_parameters, which collides here
             wrapped.append(name)
             if name.endswith(".linear"):
                 parent = base_model.get_submodule(name[: -len(".linear")])
@@ -2454,13 +2596,16 @@ def _merged_copy(model, save_method):
     has_tables = any(_scaled_fp8_table(m) is not None for m in model.modules())
     if not hasattr(model, "merge_and_unload"):
         # Full finetuning: nothing to merge, but merged_16bit still means 16-bit weights on disk.
-        if (save_method == "merged_16bit" and getattr(model, "dtype", None) == torch.float32) or has_tables:
+        widen = save_method == "merged_float32" and getattr(model, "dtype", None) != torch.float32
+        if (save_method == "merged_16bit" and getattr(model, "dtype", None) == torch.float32) or has_tables or widen:
             import copy
             model = copy.deepcopy(model)
             # Before .to(): it would cast the fp8 codes without their scale.
             _dequantize_fp8_tables(model)
             if save_method == "merged_16bit" and model.dtype == torch.float32:
                 model = model.to(_merged_16bit_dtype(model))
+            elif save_method == "merged_float32":
+                model = model.to(torch.float32)
         return model, False
     if getattr(getattr(model, "config", None), "quantization_config", None) is not None or any(
         type(m).__name__ == "Linear4bit" for m in model.modules()
@@ -2472,6 +2617,8 @@ def _merged_copy(model, save_method):
     import copy
     merged = copy.deepcopy(model)
     _dequantize_fp8_tables(merged)
+    if save_method == "merged_float32":
+        merged = merged.to(torch.float32)  # merge in fp32 so a 16-bit base does not round the delta
     for module in merged.modules():
         # bf16-stored frozen weights: merge in fp32 so the merged / GGUF weights are unrounded.
         if isinstance(module, Bf16StoredLinear) and module.weight.dtype == torch.bfloat16:
@@ -2480,6 +2627,8 @@ def _merged_copy(model, save_method):
     merged = merged.merge_and_unload()
     if save_method == "merged_16bit" and merged.dtype == torch.float32:
         merged = merged.to(target)
+    elif save_method == "merged_float32":
+        merged = merged.to(torch.float32)
     return merged, False
 
 
@@ -2544,16 +2693,23 @@ def _save_keeps_live_layout(hf, entries):
     return set(reverted) == set(meta) and all(tuple(reverted[k].shape) == tuple(meta[k].shape) for k in meta)
 
 
-def _merged_weight(module, to_float):
-    """PEFT's own merge on a scratch copy of the base weight: bit-identical to merge_and_unload, live model unchanged."""
+def _merged_weight(module, to_float, float_adapters = False):
+    """PEFT's own merge on a scratch copy of the base weight: bit-identical to merge_and_unload, live model unchanged.
+    float_adapters: 16-bit adapter factors join on fp32 scratch too (PEFT returns the delta in the adapter dtype)."""
     base = module.get_base_layer()
     live = base.weight.data
     scratch = live.float() if to_float else live.clone()
+    adapters = [(p, p.data) for n, p in module.named_parameters() if float_adapters and not n.startswith("base_layer")
+                and p.dtype in (torch.bfloat16, torch.float16)]
     base.weight.data = scratch
+    for p, data in adapters:
+        p.data = data.float()
     try:
         module.merge()
     finally:
         base.weight.data = live
+        for p, data in adapters:
+            p.data = data
         module.merged_adapters.clear()
     return scratch
 
@@ -2741,6 +2897,8 @@ def _stream_merged_save(model, save_directory, save_method, max_shard_size = Non
     bf16_stored = {name.replace(".base_layer", "") for name, module in hf.named_modules() if isinstance(module, Bf16StoredLinear)}
     model_dtype = _model_dtype(hf)
     target = _merged_16bit_dtype(hf) if save_method == "merged_16bit" and model_dtype == torch.float32 else None
+    if save_method == "merged_float32":
+        target = torch.float32
     # bf16-stored frozen weights are upcast to fp32 first, as the copying path does (unrounded merge / GGUF staging).
     shared = {}
     for name, module in hf.named_parameters(remove_duplicate = False):
@@ -2774,8 +2932,9 @@ def _stream_merged_save(model, save_directory, save_method, max_shard_size = Non
         owner = out.rsplit(".", 1)[0]
         stored = owner in bf16_stored and out.endswith(".weight") and tensor.dtype == torch.bfloat16
         if owner in lora and key.endswith(".base_layer.weight"):
-            make = functools.partial(_merged_weight, lora[owner], stored)
-            dtype = torch.float32 if stored else tensor.dtype
+            to_float = stored or (target == torch.float32 and tensor.dtype in (torch.bfloat16, torch.float16))
+            make = functools.partial(_merged_weight, lora[owner], to_float, target == torch.float32)
+            dtype = torch.float32 if to_float else tensor.dtype
         elif stored:
             make, dtype = (lambda t = tensor: t.detach().float()), torch.float32
         else:
@@ -2849,11 +3008,28 @@ def _check_save_method(save_method):
         raise NotImplementedError(f"Unsloth (CPU): save_method = {save_method!r} is not supported on CPU.")
 
 
+def _requests_float32(dtype):
+    if isinstance(dtype, str):
+        return dtype.strip().lower().removeprefix("torch.") in ("float32", "fp32", "f32")
+    return dtype is torch.float32
+
+
+def _merged_save_method(save_method, kwargs):
+    """As on GPU: merged_16bit with dtype = torch.float32 (or "float32") writes float32 weights, the merged LoRA
+    delta unrounded; any other dtype keeps the 16-bit export."""
+    dtype = kwargs.pop("dtype", None)
+    return "merged_float32" if save_method == "merged_16bit" and _requests_float32(dtype) else save_method
+
+
 def save_pretrained_merged(self, save_directory, tokenizer = None, save_method = "merged_16bit", **kwargs):
-    """CPU save_pretrained_merged: "lora" (adapters) or "merged_16bit"."""
+    """CPU save_pretrained_merged: "lora" (adapters) or "merged_16bit" (float32 with dtype = torch.float32)."""
     _check_save_method(save_method)
+    save_method = _merged_save_method(save_method, kwargs)
     for key in ("maximum_memory_usage", "temporary_location", "max_shard_size_gb"):
         kwargs.pop(key, None)
+    if kwargs.pop("push_to_hub", False):
+        # As on GPU, save_directory is then the Hub repo id.
+        return push_to_hub_merged(self, save_directory, tokenizer, save_method, **kwargs)
     if save_method == "lora":
         self.save_pretrained(save_directory, **{k: v for k, v in kwargs.items() if k in ("safe_serialization", "max_shard_size")})
     else:
@@ -2885,6 +3061,7 @@ def _refuse_public_repo_for_private_push(repo_id, token, private):
 
 def push_to_hub_merged(self, repo_id, tokenizer = None, save_method = "merged_16bit", token = None, private = None, **kwargs):
     _check_save_method(save_method)
+    save_method = _merged_save_method(save_method, kwargs)
     _refuse_public_repo_for_private_push(repo_id, token, private)
     model, _ = _merged_copy(self, save_method)
     # Branch / PR / message options shared by model and tokenizer push_to_hub on transformers 4.57 and 5.x.
@@ -2906,6 +3083,11 @@ from unsloth_zoo.llama_cpp import converter_remote_code_guard as _converter_remo
 
 def save_pretrained_gguf(self, save_directory, tokenizer = None, quantization_method = "q8_0", **kwargs):
     """Merge to 16-bit, then llama.cpp's converter (+ llama-quantize for k-quants). Returns the GGUF paths."""
+    if kwargs.get("push_to_hub"):
+        raise NotImplementedError(
+            "Unsloth (CPU): save_pretrained_gguf(push_to_hub = True) is not supported on CPU and would only write local files. "
+            "Export locally, then upload the GGUF files with huggingface_hub."
+        )
     from unsloth_zoo.llama_cpp import install_llama_cpp, convert_to_gguf, quantize_gguf
 
     methods = [quantization_method] if isinstance(quantization_method, str) else list(quantization_method)
