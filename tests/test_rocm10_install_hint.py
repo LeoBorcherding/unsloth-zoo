@@ -63,3 +63,9 @@ def test_a_rocm7_host_keeps_the_pytorch_org_hint(monkeypatch):
     assert "--index-url https://download.pytorch.org/whl/rocm7.2/" in hint, hint
     assert WHL_NEXT not in hint and "load_in_4bit" not in hint, hint
 
+
+@pytest.mark.parametrize("gfx", ["gfx906", "gfx900"])
+def test_an_arch_without_a_rocm10_device_extra_is_not_given_one(monkeypatch, gfx):
+    hint = _hint(monkeypatch, "10.1", gfx = gfx)
+    assert f"device-{gfx}" not in hint and WHL_NEXT not in hint, hint
+    assert f"no device kernels for {gfx}" in hint and "ROCm 7" in hint, hint

@@ -182,6 +182,12 @@ pass
 _ROCM_WHL_NEXT_URL = "https://stable.repo.amd.com/rocm/whl-next/"
 # AMD's supported Radeon set for ROCm 10.1; torchvision/torchaudio do not pin torch, so pin all three.
 _ROCM10_TORCH_SET = ("2.14.0+rocm10.1.0", "0.29.0a0+rocm10.1.0", "2.11.0.3+rocm10.1.0")
+# device-gfx* extras whl-next publishes for that set; any other arch gets no kernels from it.
+_ROCM10_DEVICE_ARCHES = frozenset(
+    ["gfx908", "gfx90a", "gfx942", "gfx950", "gfx1010", "gfx1011", "gfx1012", "gfx1250"]
+    + [f"gfx103{i}" for i in range(7)] + [f"gfx110{i}" for i in range(4)]
+    + [f"gfx115{i}" for i in range(4)] + ["gfx1200", "gfx1201"]
+)
 
 def _rocm10_installation_lines(detected_major_minor):
     # pytorch.org has no rocm10.x leaf: ROCm 10 torch is AMD's multi-arch index, GPU picked by a device extra.
@@ -189,6 +195,11 @@ def _rocm10_installation_lines(detected_major_minor):
         gfx = _detect_gfx_arch()
     except Exception:
         gfx = None
+    if gfx is not None and gfx not in _ROCM10_DEVICE_ARCHES:
+        return [
+            f"AMD's ROCm 10 wheels have no device kernels for {gfx}, so ROCm 10 PyTorch cannot run on this GPU.",
+            "Use a ROCm 7.x install and its wheels from https://download.pytorch.org/whl/ instead.",
+        ]
     extra = f"device-{gfx or 'gfxXXXX'}"
     torch_v, vision_v, audio_v = _ROCM10_TORCH_SET
     lines = []
