@@ -150,6 +150,15 @@ def test_boundary_skips_spans_the_template_deleted_from_the_prompt():
     ) == 11
     # A deleted span, then the prompt's last token merges with the completion.
     assert _prompt_completion_boundary([1, 2, 8, 9, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 10, 11]) == 6
+    # [0, 1] is deleted before a run of 1s: the shortest skip lines up an anchor straddling the span's end.
+    assert _prompt_completion_boundary([0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], [0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1]) == 10
+    # The prompt's last turn repeats the ids after the deleted [6]; the shortest skip stays the right one.
+    assert _prompt_completion_boundary(
+        [7, 1, 26, 1, 6, 18, 2, 3, 1, 21, 24, 12, 27, 10, 13, 35, 22, 2, 25, 2, 2, 3, 1]
+        + [30, 2, 34, 28, 27, 11, 18, 2, 3, 1],
+        [7, 1, 26, 1, 18, 2, 3, 1, 21, 24, 12, 27, 10, 13, 35, 22, 2, 25, 39, 18, 2, 3, 1]
+        + [30, 2, 34, 28, 27, 11, 18, 2, 3, 1, 54],
+    ) == 33
 
 
 def test_boundary_keeps_the_divergence_for_prompt_only_closing_tokens():

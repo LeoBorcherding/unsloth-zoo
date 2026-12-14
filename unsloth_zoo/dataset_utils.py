@@ -2828,13 +2828,21 @@ def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_
     while shared < n and p[shared] == q[shared]: shared += 1
     i = j = shared
     deleted = False
+    def run(k):
+        e = 0
+        while i + k + e < len(p) and j + e < len(q) and p[i + k + e] == q[j + e]: e += 1
+        return e
     while i < len(p) and j < len(q):
         d = next((k for k in range(1, len(p) - i - anchor + 1) if p[i + k : i + k + anchor] == q[j : j + anchor]), None)
         if d is None:
             break
-        i, deleted = i + d, True
-        while i < len(p) and j < len(q) and p[i] == q[j]:
-            i, j = i + 1, j + 1
+        # An anchor of repeated ids also matches a few ids further into the same run when it straddles the span's
+        # end: of those shifts, skip the one that lines up the most.
+        e = run(d)
+        for k in range(d + 1, d + e - anchor + 1):
+            if len(p) - i - k <= e: break
+            if p[i + k : i + k + anchor] == q[j : j + anchor] and run(k) > e: d, e = k, run(k)
+        i, j, deleted = i + d + e, j + e, True
     kind = "deleted" if deleted else "diverge"
     # A short unmatched tail is a merged token or prompt-only closing tokens (Gemma 4 "<turn|>\n", DeepSeek-R1
     # "<think>\n"). A long one is a rewrite we cannot line up (Mistral v0.3 drops the system text and re-spaces the
