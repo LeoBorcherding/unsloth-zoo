@@ -2813,6 +2813,16 @@ def _batched_columns(dataset):
 pass
 
 
+def _z_function(s):
+    z, l, r = [0] * len(s), 0, 0
+    for i in range(1, len(s)):
+        if i < r: z[i] = min(r - i, z[i - l])
+        while i + z[i] < len(s) and s[z[i]] == s[i + z[i]]: z[i] += 1
+        if i + z[i] > r: l, r = i, i + z[i]
+    return z
+pass
+
+
 # Prompt ids that must continue pc_ids after a skipped span; a shorter unmatched prompt tail counts as a merge.
 _PROMPT_COMPLETION_ANCHOR = 4
 
@@ -2850,11 +2860,9 @@ def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_
     # header or a completion echoing the prompt's last ids is not picked.
     tails = [r for r in range(j, len(q) - anchor + 1) if q[r : r + anchor] == p[-anchor:]] if len(p) - i >= anchor else []
     if tails:
-        def tail_match(r):
-            k = anchor
-            while k < min(len(p), r + anchor) and p[-k - 1] == q[r + anchor - k - 1]: k += 1
-            return k
-        kind, j = "unaligned", max(tails, key = tail_match) + anchor
+        # How far each match agrees with the prompt's tail, for all of them in one pass over both reversed.
+        z = _z_function(p[::-1] + [None] + q[::-1])
+        kind, j = "unaligned", max(tails, key = lambda r: z[len(p) + len(q) - r - anchor + 1]) + anchor
     if kind not in _PROMPT_COMPLETION_BOUNDARY_WARNED:
         _PROMPT_COMPLETION_BOUNDARY_WARNED.add(kind)
         if kind == "deleted":
