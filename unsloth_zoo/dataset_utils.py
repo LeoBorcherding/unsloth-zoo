@@ -2848,10 +2848,15 @@ def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_
             break
         # An anchor of repeated ids also matches a few ids further into the same run when it straddles the span's
         # end: of those shifts, skip the one that lines up the most.
-        e = run(d)
-        for k in range(d + 1, d + e - anchor + 1):
-            if len(p) - i - k <= e: break
-            if p[i + k : i + k + anchor] == q[j : j + anchor] and run(k) > e: d, e = k, run(k)
+        d0 = d
+        e = e0 = run(d)
+        if e > anchor:
+            # Which later shifts line up past this run, in one pass over just the run; only those get measured.
+            head = q[j : j + e0 + 1]
+            z = _z_function(head + [None] + p[i + d0 + 1 : i + d0 + 2 * e0 + 2])
+            for k in range(d0 + 1, d0 + e0 - anchor + 1):
+                if len(p) - i - k <= e: break
+                if z[len(head) + k - d0] > e0 and run(k) > e: d, e = k, run(k)
         i, j, deleted = i + d + e, j + e, True
     kind = "deleted" if deleted else "diverge"
     if deleted and i == len(p):

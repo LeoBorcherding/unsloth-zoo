@@ -192,6 +192,8 @@ def test_boundary_starts_after_the_prompt_tail_when_it_cannot_line_up():
     assert _prompt_completion_boundary([1, 2, 3, 50, 51, 52, 53, 4, 50, 51, 52, 53], [1, 2, 30, 31, 50, 51, 52, 53, 4, 50, 51, 52, 53, 99]) == 13
     # An earlier turn ending like the prompt [11, 5, 6, 7, 9] is not taken for the prompt's end.
     assert _prompt_completion_boundary([1, 2, 30, 31, 3, 5, 6, 7, 9, 4, 8, 12, 5, 6, 7, 9], [1, 2, 33, 3, 5, 6, 7, 9, 4, 8, 12, 5, 6, 7, 9, 50]) == 15
+    # A deleted span before a long repeated run, then a long remainder: every shift is scored in one pass.
+    assert _prompt_completion_boundary([1, 8, 9] + [0] * 8000 + [1] * 8000, [1] + [0] * 8000 + [2]) == 8001
     # A long repeated tail scores every match in one pass (it took seconds when each match rescanned the tail).
     assert _prompt_completion_boundary([1] + [0] * 10000, [2] + [0] * 10000 + [9]) == 10001
 
