@@ -2813,64 +2813,100 @@ def _batched_columns(dataset):
 pass
 
 
+# Prompt ids that must continue pc_ids after a skipped span; a shorter unmatched tail counts as a merge.
+_PROMPT_COMPLETION_ANCHOR = 4
+
+
+def _match_len(a, i, b, j, step = 64):
+    # len of the common run a[i:], b[j:]; chunked slice compares instead of a per-id Python loop.
+    n, k = min(len(a) - i, len(b) - j), 0
+    while k + step <= n and a[i + k : i + k + step] == b[j + k : j + k + step]: k += step
+    while k < n and a[i + k] == b[j + k]: k += 1
+    return k
+pass
+
+
 def _z_function(s):
-    z, l, r = [0] * len(s), 0, 0
-    for i in range(1, len(s)):
-        if i < r: z[i] = min(r - i, z[i - l])
-        while i + z[i] < len(s) and s[z[i]] == s[i + z[i]]: z[i] += 1
-        if i + z[i] > r: l, r = i, i + z[i]
+    # z[k] = length of the longest common prefix of s and s[k:] (z[0] = len(s)).
+    n = len(s)
+    z, l, r = [0] * n, 0, 0
+    if n: z[0] = n
+    for k in range(1, n):
+        if k < r: z[k] = min(r - k, z[k - l])
+        while k + z[k] < n and s[z[k]] == s[k + z[k]]: z[k] += 1
+        if k + z[k] > r: l, r = k, k + z[k]
     return z
 pass
 
 
-# Prompt ids that must continue pc_ids after a skipped span; a shorter unmatched tail counts as a merge.
-_PROMPT_COMPLETION_ANCHOR = 4
+def _find_run(seq, run, start, stop):
+    # First s in [start, stop) with seq[s : s + len(run)] == run, else -1.
+    if not run or start >= stop:
+        return -1
+    first, width = run[0], len(run)
+    while True:
+        try:
+            start = seq.index(first, start, stop)
+        except ValueError:
+            return -1
+        if seq[start : start + width] == run:
+            return start
+        start += 1
+pass
 
 
 def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_ANCHOR, realign = True):
     # "Answer: " + "two" tokenizes "Answer:", " two": start where they diverge (huggingface/trl#7463).
     # GPT-OSS drops tool-calling turns' analysis once a final answer follows: skip each deleted prompt span.
     # realign=False (plain strings, no template): keep the first divergence, as TRL does.
-    p, q = list(prompt_ids), list(pc_ids)
+    p = prompt_ids if type(prompt_ids) is list else list(prompt_ids)
+    q = pc_ids if type(pc_ids) is list else list(pc_ids)
     n = min(len(p), len(q))
     if q[:n] == p[:n]: return n
-    shared = 0
-    while shared < n and p[shared] == q[shared]: shared += 1
-    i = j = shared
+    i = j = _match_len(p, 0, q, 0)
     deleted = False
-    def run(k):
-        e = 0
-        while i + k + e < len(p) and j + e < len(q) and p[i + k + e] == q[j + e]: e += 1
-        return e
     while realign and i < len(p) and j < len(q):
-        d = next((k for k in range(1, len(p) - i - anchor + 1) if p[i + k : i + k + anchor] == q[j : j + anchor]), None)
-        if d is None:
+        d = _find_run(p, q[j : j + anchor], i + 1, len(p) - anchor + 1) if len(q) - j >= anchor else -1
+        if d < 0:
             break
-        # An anchor of repeated ids also matches a few ids further into the same run when it straddles the span's
-        # end: of those shifts, skip the one that lines up the most.
-        d0 = d
-        e = e0 = run(d)
+        e = _match_len(p, d, q, j)
         if e > anchor:
-            # Which later shifts line up past this run, in one pass over just the run; only those get measured.
-            head = q[j : j + e0 + 1]
-            z = _z_function(head + [None] + p[i + d0 + 1 : i + d0 + 2 * e0 + 2])
-            for k in range(d0 + 1, d0 + e0 - anchor + 1):
-                if len(p) - i - k <= e: break
-                if z[len(head) + k - d0] > e0 and run(k) > e: d, e = k, run(k)
-        i, j, deleted = i + d + e, j + e, True
+            # An anchor of repeated ids also matches further into the same run when it straddles the span's end: of
+            # the shifts that line up past this run (one Z pass over just the run), skip to the one lining up most.
+            head = q[j : j + e + 1]
+            z = _z_function(head + [object()] + p[d + 1 : d + 2 * e + 2])
+            best = e
+            for s in range(d + 1, d + e - anchor + 1):
+                if len(p) - s <= best: break
+                if z[len(head) + s - d] > e:
+                    m = _match_len(p, s, q, j)
+                    if m > best: d, best = s, m
+            e = best
+        i, j, deleted = d + e, j + e, True
     kind = "deleted" if deleted else "diverge"
     if deleted and i == len(p):
         # A merged or rewritten id just before a turn header can match the end of a later turn, so a skip reaches the
         # prompt's end too early: move to a later end in pc_ids only if it agrees with more of the prompt's tail.
-        z = _z_function(p[::-1] + [None] + q[::-1])
-        j = max(range(j, len(q) + 1), key = lambda t: z[len(p) + len(q) - t + 1] if t <= len(q) else 0)
+        z = _z_function(p[::-1] + [object()] + q[::-1])
+        j = max(range(j, len(q) + 1), key = lambda t: z[len(p) + len(q) - t + 1])
     # Short tail = merged token or prompt-only closers (Gemma 4 "<turn|>\n"); long = rewrite (Mistral v0.3 system):
     # start after the pc_ids match agreeing with most of the prompt's tail, not an earlier turn or an echo.
-    tails = [r for r in range(j, len(q) - anchor + 1) if q[r : r + anchor] == p[-anchor:]] if realign and len(p) - i >= anchor else []
+    tails = []
+    if realign and len(p) - i >= anchor:
+        r = _find_run(q, p[-anchor:], j, len(q) - anchor + 1)
+        while r >= 0:
+            tails.append(r)
+            r = _find_run(q, p[-anchor:], r + 1, len(q) - anchor + 1)
     if tails:
-        # How far each match agrees with the prompt's tail, for all of them in one pass over both reversed.
-        z = _z_function(p[::-1] + [None] + q[::-1])
-        kind, j = "unaligned", max(tails, key = lambda r: z[len(p) + len(q) - r - anchor + 1]) + anchor
+        p_rev, q_rev = p[::-1], q[::-1]
+        # Ids of the prompt's tail that pc_ids repeats just before tails[r] + anchor.
+        if len(tails) <= 16:
+            tail_match = lambda r: _match_len(p_rev, anchor, q_rev, len(q) - r)
+        else:
+            # Repetitive prompts give O(n) candidates: score all in one linear Z pass, not O(n) each.
+            z = _z_function(p_rev + [object()] + q_rev)[len(p) + 1 :]
+            tail_match = lambda r: z[len(q) - r - anchor]
+        kind, j = "unaligned", max(tails, key = tail_match) + anchor
     if kind not in _PROMPT_COMPLETION_BOUNDARY_WARNED:
         _PROMPT_COMPLETION_BOUNDARY_WARNED.add(kind)
         if kind == "deleted":
