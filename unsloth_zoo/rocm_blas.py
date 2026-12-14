@@ -47,6 +47,8 @@ __all__ = [
     "ROCM_BLAS_STATE",
     "ROCBLAS_TENSILE_ARCHES",
     "rocblas_env_defaults",
+    "runs_rocblas",
+    "user_wants_lt",
 ]
 
 ENV = "UNSLOTH_ROCM_PREFER_ROCBLAS"
@@ -96,9 +98,23 @@ def import_backend(arch, environ = None):
     return "hipblaslt" if prefer_rocblas_flag(environ) is False else "rocblas"
 
 
-def rocblas_env_defaults(arch, backend):
-    """Env setdefaults that make an import-time rocBLAS choice run rocBLAS's own Tensile kernels."""
-    if backend == "rocblas" and arch in ROCBLAS_TENSILE_ARCHES:
+def user_wants_lt(environ = None):
+    environ = environ if environ is not None else os.environ
+    return any(environ.get(k, "").strip().lower() in ("1", "on", "true", "yes") for k in USER_PINS)
+
+
+def runs_rocblas(arch, environ = None):
+    """True when torch ends up on rocBLAS at import: our own choice, or a user pin that selects it."""
+    environ = environ if environ is not None else os.environ
+    backend = import_backend(arch, environ)
+    if backend is not None:
+        return backend == "rocblas"
+    return arch in RDNA_ARCHES and not user_wants_lt(environ) and prefer_rocblas_flag(environ) is not False
+
+
+def rocblas_env_defaults(arch, environ = None):
+    """Env setdefaults that make a rocBLAS route run rocBLAS's own Tensile kernels."""
+    if arch in ROCBLAS_TENSILE_ARCHES and runs_rocblas(arch, environ):
         return {"ROCBLAS_USE_HIPBLASLT": "0"}
     return {}
 

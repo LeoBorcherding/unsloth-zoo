@@ -257,29 +257,24 @@ def test_mixed_arch_host_decides_for_every_device(monkeypatch, archs, arch, imp,
     assert rb.apply_training_blas_backend(torch) == train
 
 
-@pytest.mark.parametrize("arch, backend, want", [
-    ("gfx1200", "rocblas", {"ROCBLAS_USE_HIPBLASLT": "0"}),
-    ("gfx1200", "hipblaslt", {}),
-    ("gfx1200", None, {}),
-    ("gfx1201", "rocblas", {}),
-    ("gfx1151", "rocblas", {}),
-    ("gfx942", None, {}),
+@pytest.mark.parametrize("arch, env, want", [
+    ("gfx1200", {}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_HIPBLASLT": "0"}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_CUBLASLT": "0"}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_HIPBLASLT": "1"}, {}),
+    ("gfx1200", {"UNSLOTH_ROCM_PREFER_ROCBLAS": "0"}, {}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_HIPBLASLT": "0", "UNSLOTH_ROCM_PREFER_ROCBLAS": "0"}, {}),
+    ("gfx1201", {}, {}),
+    ("gfx1151", {}, {}),
+    ("gfx942", {}, {}),
 ])
-def test_rocblas_env_defaults_keep_gfx1200_off_hipblaslt(arch, backend, want):
+def test_rocblas_env_defaults_keep_gfx1200_off_hipblaslt(arch, env, want):
     # rocBLAS routes gfx12 GEMMs to hipBLASLt unless ROCBLAS_USE_HIPBLASLT=0; gfx1200 faults there (unsloth#18403).
-    assert rb.rocblas_env_defaults(arch, backend) == want
-
-
-@pytest.mark.parametrize("env, want", [
-    ({}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
-    ({"UNSLOTH_ROCM_PREFER_ROCBLAS": "0"}, {}),
-    ({"TORCH_BLAS_PREFER_HIPBLASLT": "1"}, {}),
-])
-def test_gfx1200_import_route_sets_rocblas_tensile_unless_asked(env, want):
-    assert rb.rocblas_env_defaults("gfx1200", rb.import_backend("gfx1200", env)) == want
+    # A user pin that selects rocBLAS (TORCH_BLAS_PREFER_HIPBLASLT=0) needs it too.
+    assert rb.rocblas_env_defaults(arch, env) == want
 
 
 def test_init_applies_rocblas_env_defaults_without_overriding():
     init = (ROOT / "unsloth_zoo" / "__init__.py").read_text(encoding = "utf-8")
-    assert "_rocm_blas.rocblas_env_defaults(_rocm_arch, _backend)" in init
+    assert "_rocm_blas.rocblas_env_defaults(_rocm_arch)" in init
     assert "if k not in os.environ" in init
