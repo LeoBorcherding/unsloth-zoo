@@ -2823,14 +2823,14 @@ def _z_function(s):
 pass
 
 
-# Prompt ids that must continue pc_ids after a skipped span; a shorter unmatched prompt tail counts as a merge.
+# Prompt ids that must continue pc_ids after a skipped span; a shorter unmatched tail counts as a merge.
 _PROMPT_COMPLETION_ANCHOR = 4
 
 
-def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_ANCHOR):
-    # "Answer: " + "two" tokenizes "Answer:", " two": start where the tokenizations diverge (huggingface/trl#7463).
-    # GPT-OSS also drops the analysis of every tool-calling turn once a final answer follows: skip each deleted
-    # prompt span (the shortest one after which `anchor` prompt ids continue pc_ids) and start where the prompt ends.
+def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_ANCHOR, realign = True):
+    # "Answer: " + "two" tokenizes "Answer:", " two": start where they diverge (huggingface/trl#7463).
+    # GPT-OSS drops tool-calling turns' analysis once a final answer follows: skip each deleted prompt span.
+    # realign=False (plain strings, no template): keep the first divergence, as TRL does.
     p, q = list(prompt_ids), list(pc_ids)
     n = min(len(p), len(q))
     if q[:n] == p[:n]: return n
@@ -2842,7 +2842,7 @@ def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_
         e = 0
         while i + k + e < len(p) and j + e < len(q) and p[i + k + e] == q[j + e]: e += 1
         return e
-    while i < len(p) and j < len(q):
+    while realign and i < len(p) and j < len(q):
         d = next((k for k in range(1, len(p) - i - anchor + 1) if p[i + k : i + k + anchor] == q[j : j + anchor]), None)
         if d is None:
             break
@@ -2864,11 +2864,9 @@ def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_
         # prompt's end too early: move to a later end in pc_ids only if it agrees with more of the prompt's tail.
         z = _z_function(p[::-1] + [None] + q[::-1])
         j = max(range(j, len(q) + 1), key = lambda t: z[len(p) + len(q) - t + 1] if t <= len(q) else 0)
-    # A short unmatched tail is a merged token or prompt-only closing tokens (Gemma 4 "<turn|>\n", DeepSeek-R1
-    # "<think>\n"). A long one is a rewrite we cannot line up (Mistral v0.3 drops the system text and re-spaces the
-    # next word): start after the place in pc_ids that matches the most of the prompt's tail, so an earlier turn's
-    # header or a completion echoing the prompt's last ids is not picked.
-    tails = [r for r in range(j, len(q) - anchor + 1) if q[r : r + anchor] == p[-anchor:]] if len(p) - i >= anchor else []
+    # Short tail = merged token or prompt-only closers (Gemma 4 "<turn|>\n"); long = rewrite (Mistral v0.3 system):
+    # start after the pc_ids match agreeing with most of the prompt's tail, not an earlier turn or an echo.
+    tails = [r for r in range(j, len(q) - anchor + 1) if q[r : r + anchor] == p[-anchor:]] if realign and len(p) - i >= anchor else []
     if tails:
         # How far each match agrees with the prompt's tail, for all of them in one pass over both reversed.
         z = _z_function(p[::-1] + [None] + q[::-1])
@@ -3204,7 +3202,7 @@ def sft_prepare_dataset(
                 getattr(args, "truncation_mode", "keep_start") == "keep_end" else slice(None, max_seq_length)
 
             def _pc_result(prompt_ids, pc_ids, pc_masks, labels):
-                n_prompt = _prompt_completion_boundary(prompt_ids, pc_ids)
+                n_prompt = _prompt_completion_boundary(prompt_ids, pc_ids, realign = _is_conv)
                 completion_mask = [0] * n_prompt + [1] * (len(pc_ids) - n_prompt)
                 result = {"input_ids": pc_ids, "completion_mask": completion_mask}
                 if assistant_only_loss:
