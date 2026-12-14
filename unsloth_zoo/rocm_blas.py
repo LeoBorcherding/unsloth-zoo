@@ -106,10 +106,11 @@ def user_wants_lt(environ = None):
 def runs_rocblas(arch, environ = None):
     """True when torch ends up on rocBLAS at import: our own choice, or a user pin that selects it."""
     environ = environ if environ is not None else os.environ
-    backend = import_backend(arch, environ)
-    if backend is not None:
-        return backend == "rocblas"
-    return arch in RDNA_ARCHES and not user_wants_lt(environ) and prefer_rocblas_flag(environ) is not False
+    if arch not in RDNA_ARCHES:
+        return False
+    if _user_pinned(environ):
+        return not user_wants_lt(environ)
+    return import_backend(arch, environ) == "rocblas"
 
 
 def rocblas_env_defaults(arch, environ = None):
