@@ -96,6 +96,7 @@ import os
 import posixpath
 import re
 import stat
+import types
 from pathlib import Path
 from typing import Union, List, Optional
 import tempfile
@@ -758,6 +759,14 @@ class LoraStats:
     is_vocab : bool = False         # base layer of the input / output embeddings
     fan_in_fan_out : bool = False   # checkpoint stores the weight (in, out): Conv1D, incl. bnb-quantized Conv1D
     experts_module : object = None  # ParamWrapper: the experts module holding the stack (below every wrapper)
+    delta_transposed : object = None  # ParamWrapper: True if PEFT's per-expert delta is (B_e @ A_e).T, None if unknown
+pass
+
+
+def _paramwrapper_delta_transposed(module):
+    # PEFT 0.19+ swaps a non-`is_transposed` stack (delta[e] = B_e @ A_e); PEFT 0.18 never does ((B_e @ A_e).T).
+    # Shapes cannot tell the two apart on a square stack.
+    return not bool(getattr(module, "_did_swap_in_out_features", False))
 pass
 
 
@@ -860,6 +869,7 @@ def create_lora_statistics(model, merge_into_original = False, return_state_dict
     _embedding_lora_keys = set()
     _untargeted_keys = set()
     _keep_downloaded_keys = set()
+    _composite_weight_keys = {}
 
     inner_model = find_lora_base_model(model)
     for name, module in inner_model.named_modules():
@@ -900,6 +910,7 @@ def create_lora_statistics(model, merge_into_original = False, return_state_dict
             if lora_weights[name].parameter_name is not None:
                 # A wrapper over another wrapper gets no `.module` of its own: keep the experts module for the merge.
                 lora_weights[name].experts_module = _innermost_base_layer(module)
+                lora_weights[name].delta_transposed = _paramwrapper_delta_transposed(module)
             scaling_count += 1
             expand_module_keys(name, module, remove_keys)
             if not _has_active_adapter(module): _untargeted_keys.add(name)
@@ -914,6 +925,7 @@ def create_lora_statistics(model, merge_into_original = False, return_state_dict
             lora_weights[name].parameter_name = getattr(module, "parameter_name", None)
             if lora_weights[name].parameter_name is not None:
                 lora_weights[name].experts_module = _innermost_base_layer(module)
+                lora_weights[name].delta_transposed = _paramwrapper_delta_transposed(module)
             scaling_count += 1
             expand_module_keys(name, module, remove_keys)
             if not _has_active_adapter(module): _untargeted_keys.add(name)
@@ -941,6 +953,19 @@ def create_lora_statistics(model, merge_into_original = False, return_state_dict
                 new_keys = expand_module_keys(name, module, set())
                 remove_keys.update(new_keys)
                 remove_keys.add(name)
+                adapter = _get_active_adapter(module)
+                head = module.modules_to_save[adapter] if adapter in module.modules_to_save else None
+                # Only .weight/.bias are written out; any other tensor keeps the head refused.
+                if head is None or any(not k.endswith((".weight", ".bias")) for k in head.state_dict()): continue
+                for child_name, child in head.named_modules():
+                    if getattr(child, "weight", None) is None: continue
+                    key = f"{name}.{child_name}"
+                    lora_weights[key].module = types.SimpleNamespace(
+                        modules_to_save = {adapter : child}, active_adapters = [adapter],
+                        weight = child.weight, bias = getattr(child, "bias", None),
+                        parameters = child.parameters,
+                    )
+                    _composite_weight_keys[f"{name}.modules_to_save.{adapter}.{child_name}.weight"] = key
 
         elif (not merge_into_original) and check_if_quantized(module):
             lora_weights[name].module = module
@@ -1024,6 +1049,9 @@ def create_lora_statistics(model, merge_into_original = False, return_state_dict
 
             if name.endswith(".base_layer.weight"):
                 name = name[:-len(".base_layer.weight")]
+
+            elif name in _composite_weight_keys:
+                name = _composite_weight_keys[name]
 
             # modules_to_save wraps embed_tokens / lm_head; strip the wrapper
             # so the key matches lora_weights entries created by the branch above.
@@ -2604,6 +2632,8 @@ def _merge_moe_fused_gate_up_expert(gate_up_W, lora_stats, output_dtype, is_tran
             use_transpose = False
         elif trn and not std:
             use_transpose = True
+        elif getattr(lora_stats, "delta_transposed", None) is not None:
+            use_transpose = lora_stats.delta_transposed
         elif is_transposed is not None:
             use_transpose = is_transposed
         else:
@@ -2689,6 +2719,8 @@ def _merge_moe_fused_down_proj_expert(down_W, lora_stats, output_dtype, is_trans
             use_transpose = False
         elif trn and not std:
             use_transpose = True
+        elif getattr(lora_stats, "delta_transposed", None) is not None:
+            use_transpose = lora_stats.delta_transposed
         elif is_transposed is not None:
             use_transpose = is_transposed
         else:
@@ -6786,6 +6818,10 @@ def merge_and_overwrite_lora(
         # re-upload it if the new key had to be added there.
         if _add_keys_to_index(save_directory, _seeded_head_keys) and push_to_hub:
             upload_items("model.safetensors.index.json")
+    elif save_method == "merged_16bit" and _has_trained_classifier(model):
+        # A head the base already holds is rewritten in place, but its labels and size still come from training.
+        _carry_over_trained_head_config(save_directory, model)
+        if push_to_hub: upload_items("config.json")
 
     # Select by adapter config, not requires_grad: an adapter reloaded frozen still has trained biases.
     peft_config = getattr(model, "peft_config", {})
@@ -7750,6 +7786,11 @@ def _build_reversed_key_index(safetensor_keys):
     return index, keys
 pass
 
+def _is_key_prefix(prefix, k):
+    """Prefix must end a path component ("pre_" + "classifier" is not a match); "model.*" may land on "*language_model.*"."""
+    return prefix.endswith(".") or k.startswith("model.")
+pass
+
 def _indexed_prefix_candidates(index, keys, k):
     """Same list, in the same order, as the linear scan in `_infer_prefix_and_remap`."""
     import bisect
@@ -7761,7 +7802,7 @@ def _indexed_prefix_candidates(index, keys, k):
             end += 1
         for position in sorted(position for _, position in index[start:end]):
             prefix = keys[position][: -len(suffix)]
-            if prefix:
+            if prefix and _is_key_prefix(prefix, k):
                 candidates.append(prefix)
     return list(dict.fromkeys(candidates))
 pass
@@ -7813,6 +7854,7 @@ def _infer_prefix_and_remap(lora_weights, safetensor_keys):
                 for suffix in (k + ".weight", k + ".linear.weight")
                 for sf_key in safetensor_keys
                 if sf_key.endswith(suffix) and sf_key[: -len(suffix)]
+                and _is_key_prefix(sf_key[: -len(suffix)], k)
             ))
         if len(candidates) == 1:
             remapped[candidates[0] + k] = v
@@ -8597,7 +8639,14 @@ pass
 _TRAINED_HEAD_CONFIG_FIELDS = ("id2label", "label2id", "problem_type")
 
 
-def _carry_over_trained_head_config(save_directory, model, model_class_name):
+def _has_trained_classifier(model):
+    heads = ("score", "classifier", "classification_head")
+    return any(name.rsplit(".", 1)[-1] in heads and hasattr(module, "modules_to_save")
+               for name, module in model.named_modules())
+pass
+
+
+def _carry_over_trained_head_config(save_directory, model, model_class_name = None):
     """Point the exported config at the head that was actually written.
 
     #1073 made the config come from the base checkpoint so it would describe the base's
@@ -8615,12 +8664,14 @@ def _carry_over_trained_head_config(save_directory, model, model_class_name):
                       f"({config_error}); the exported config may not match it.")
         return
 
-    data["architectures"] = [model_class_name]
+    if model_class_name: data["architectures"] = [model_class_name]
     for field in _TRAINED_HEAD_CONFIG_FIELDS:
         value = getattr(trained_config, field, None)
         if value is None: continue
         # JSON object keys are strings, and transformers reads id2label back through int().
-        if field == "id2label": value = {str(k) : v for k, v in value.items()}
+        if field == "id2label":
+            value = {str(k) : v for k, v in value.items()}
+            data.pop("num_labels", None)  # id2label sets the count
         data[field] = value
     config_path.write_text(json.dumps(data, indent = 2), encoding = "utf-8")
 pass

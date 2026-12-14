@@ -80,7 +80,7 @@ GLIMMER = (
 MSGS = [
     {"role": "user", "content": "Q1 alpha"},
     {"role": "assistant", "content": "", "tool_calls": [{"type": "function", "function": {"name": "lookupfn", "arguments": {}}}]},
-    {"role": "tool", "content": "TOOLRESULT"},
+    {"role": "tool", "name": "lookupfn", "content": "TOOLRESULT"},
     {"role": "assistant", "content": "ANSWERONE"},
     {"role": "user", "content": "Q2 bravo"},
     {"role": "assistant", "reasoning_content": "REASONTWO", "content": "ANSWERTWO"},
@@ -146,6 +146,11 @@ SHARED_OPENER = (
 )
 
 
+# An assistant-only newline after each answer makes the user marker start with "\n".
+SHARED_OPENER_NEWLINE = SHARED_OPENER.replace("+ m['content'] + '<|end_message|>' }}{%- endif %}{%- endif %}",
+                                              "+ m['content'] + '<|end_message|>\\n' }}{%- endif %}{%- endif %}")
+
+
 def test_generation_prompt_shared_by_every_role_is_not_the_marker():
     tok = _tokenizer(SHARED_OPENER_SPECIALS)
     tok.chat_template = SHARED_OPENER
@@ -154,6 +159,267 @@ def test_generation_prompt_shared_by_every_role_is_not_the_marker():
     trained, masked = _trained(tok, ins, res)
     assert trained("lookupfn") and trained("ANSWERONE") and trained("ANSWERTWO")
     assert masked("Q1 alpha") and masked("Q2 bravo") and masked("TOOLRESULT")
+
+
+def test_user_image_part_after_an_answer_stays_masked():
+    tok = _tokenizer(INKLING_SPECIALS + ("<|content_image|>",))
+    tok.chat_template = INKLING.replace(
+        "{%- if m['role'] == 'user' %}{{ '<|message_user|><|content_text|>' + m['content'] + '<|end_message|>' }}",
+        "{%- if m['role'] == 'user' %}{%- if m['image'] is defined %}{{ '<|message_user|><|content_image|>IMAGEPART<|end_message|>' }}"
+        "{%- endif %}{{ '<|message_user|><|content_text|>' + m['content'] + '<|end_message|>' }}",
+    ).replace("'<|content_model_end_sampling|>'", "''")
+    msgs = [
+        {"role": "user", "content": "Q1 alpha"}, {"role": "assistant", "content": "ANSWERONE"},
+        {"role": "user", "content": "Q2 bravo", "image": True}, {"role": "assistant", "content": "ANSWERTWO"},
+    ]
+    ins, res = get_chat_template_parts(tok)
+    text = tok.apply_chat_template(msgs, tokenize = False)
+    ids = tok(text, add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, instruction_part = ins, response_part = res, tokenizer = tok, return_function = True)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert "ANSWERONE" in trained and "ANSWERTWO" in trained
+    assert "IMAGEPART" not in trained and "bravo" not in trained
+
+
+def test_shared_opener_after_a_newline_keeps_the_full_marker():
+    # The user marker opens with "\n", so the shared opener cannot end an answer: shortening would leak user turns.
+    tok = _tokenizer(SHARED_OPENER_SPECIALS)
+    tok.chat_template = SHARED_OPENER_NEWLINE
+    ins, res = get_chat_template_parts(tok)
+    assert res == "<|message_start|><|message_model|><|content_text|>", res
+    trained, masked = _trained(tok, ins, res)
+    assert trained("ANSWERONE") and trained("ANSWERTWO")
+    assert masked("Q1 alpha") and masked("Q2 bravo") and masked("TOOLRESULT")
+
+
+def test_shared_opener_after_a_newline_on_every_message_keeps_user_turns_masked():
+    tok = _tokenizer(SHARED_OPENER_SPECIALS)
+    tok.chat_template = SHARED_OPENER.replace("'<|message_start|>", "'\\n<|message_start|>")
+    ins, res = get_chat_template_parts(tok)
+    trained, masked = _trained(tok, ins, res)
+    assert trained("ANSWERONE") and trained("ANSWERTWO")
+    assert masked("Q1 alpha") and masked("Q2 bravo") and masked("TOOLRESULT")
+
+
+@pytest.mark.parametrize("reasoning_field", ["reasoning_content", "reasoning"])
+@pytest.mark.parametrize("last_response_only", [False, True])
+def test_parts_of_one_turn_are_one_span(last_response_only, reasoning_field):
+    # The model writes every "<|message_model|>" after the generation prompt's: they stay trained.
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING_EMPTY_TEXT.replace("reasoning_content", reasoning_field)
+    ins, res = get_chat_template_parts(tok)
+    calls = [{"type": "function", "function": {"name": name, "arguments": {}}} for name in ("fnone", "fntwo")]
+    msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": "", "tool_calls": calls}]
+    ids = tok(tok.apply_chat_template(msgs, tokenize = False), add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, instruction_part = None, response_part = None, tokenizer = tok,
+                                 return_function = True, last_response_only = last_response_only)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert trained == "<|content_text|><|end_message|><|message_model|><|content_invoke_tool_json|>fnone<|end_message|>" \
+                      "<|message_model|><|content_invoke_tool_json|>fntwo<|end_message|><|content_model_end_sampling|>", trained
+
+
+@pytest.mark.parametrize("newline", [False, True])
+def test_last_response_only_keeps_only_the_last_of_two_answers(newline):
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING.replace("'<|content_model_end_sampling|>'", "'<|content_model_end_sampling|>\\n'") \
+        if newline else INKLING
+    msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": "AONE"}, {"role": "assistant", "content": "ATWO"}]
+    ids = tok(tok.apply_chat_template(msgs, tokenize = False), add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, tokenizer = tok, return_function = True, last_response_only = True)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert "ATWO" in trained and "AONE" not in trained, trained
+
+
+# The generation prompt "<|start|>" opens assistant and tool messages alike; the user has its own opener.
+TOOL_SHARED_SPECIALS = ("<|message_user|>", "<|start|>", "<|message|>", "<|eot|>")
+TOOL_SHARED = (
+    "{%- for m in messages %}"
+    "{%- if m['role'] == 'user' %}{{ '<|message_user|>' + m['content'] + '<|eot|>' }}"
+    "{%- elif m['role'] == 'tool' %}{{ '<|start|>tool<|message|>' + m['content'] + '<|eot|>' }}"
+    "{%- else %}"
+    "{%- if m['tool_calls'] is defined and m['tool_calls'] %}{%- for c in m['tool_calls'] %}"
+    "{{ '<|start|>assistant to=' + c['function']['name'] + '<|message|>CALLARGS<|eot|>' }}"
+    "{%- endfor %}{%- endif %}"
+    "{%- if m['content'] %}{{ '<|start|>assistant to=user<|message|>' + m['content'] + '<|eot|>' }}{%- endif %}"
+    "{%- endif %}{%- endfor %}"
+    "{%- if add_generation_prompt %}{{ '<|start|>' }}{%- endif %}"
+)
+
+
+@pytest.mark.parametrize("named", [False, True])
+def test_shortened_marker_never_opens_a_tool_result(named):
+    tok = _tokenizer(TOOL_SHARED_SPECIALS)
+    tok.chat_template = TOOL_SHARED.replace("'<|start|>tool<|message|>'", "'<|start|>tool ' + m['name'] + '<|message|>'") \
+        if named else TOOL_SHARED
+    ins, res = get_chat_template_parts(tok)
+    assert res.startswith("<|start|>assistant"), res
+    trained, masked = _trained(tok, ins, res)
+    assert trained("ANSWERONE") and trained("ANSWERTWO")
+    assert masked("Q1 alpha") and masked("Q2 bravo") and masked("TOOLRESULT")
+
+
+# Reasoning and answer under separate ChatML headers, but every message ends the same way: no turn terminator.
+CHATML_PARTS = (
+    "{%- for m in messages %}"
+    "{%- if m['role'] == 'assistant' and m['reasoning_content'] is defined and m['reasoning_content'] %}"
+    "{{ '<|im_start|>assistant\\n' + m['reasoning_content'] + '<|im_end|>\\n' }}{%- endif %}"
+    "{{ '<|im_start|>' + m['role'] + '\\n' + m['content'] + '<|im_end|>\\n' }}"
+    "{%- endfor %}"
+    "{%- if add_generation_prompt %}{{ '<|im_start|>assistant\\n' }}{%- endif %}"
+)
+
+
+def test_parts_without_a_turn_terminator_are_not_joined():
+    tok = _tokenizer(("<|im_start|>", "<|im_end|>"))
+    tok.chat_template = CHATML_PARTS
+    msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": "AONE"}, {"role": "assistant", "content": "ATWO"}]
+    ids = tok(tok.apply_chat_template(msgs, tokenize = False), add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, tokenizer = tok, return_function = True, last_response_only = True)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert "ATWO" in trained and "AONE" not in trained, trained
+
+
+def test_name_checking_template_keeps_tool_results_masked():
+    tok = _tokenizer(TOOL_SHARED_SPECIALS)
+    tok.chat_template = TOOL_SHARED.replace(
+        "{%- elif m['role'] == 'tool' %}{{ '<|start|>tool<|message|>'",
+        "{%- elif m['role'] == 'tool' %}{%- if m['name'] != 'lookupfn' and m['name'] != 'fnPROBE8w' %}"
+        "{{ raise_exception('unknown tool') }}{%- endif %}{{ '<|start|>tool ' + m['name'] + '<|message|>'",
+    )
+    ins, res = get_chat_template_parts(tok)
+    trained, masked = _trained(tok, ins, res)
+    assert trained("ANSWERONE") and trained("ANSWERTWO")
+    assert masked("Q1 alpha") and masked("Q2 bravo") and masked("TOOLRESULT")
+
+
+def test_tool_opener_the_masker_does_not_know_keeps_the_full_marker():
+    specials = tuple(t.replace("<|message_tool|>", "<|tool_result|>") for t in INKLING_SPECIALS)
+    tok = _tokenizer(specials)
+    tok.chat_template = INKLING.replace("<|message_tool|>", "<|tool_result|>").replace("'<|content_model_end_sampling|>'", "''")
+    ins, res = get_chat_template_parts(tok)
+    trained, masked = _trained(tok, ins, res)
+    assert trained("ANSWERONE") and trained("ANSWERTWO")
+    assert masked("Q1 alpha") and masked("Q2 bravo") and masked("TOOLRESULT")
+
+
+def test_marker_validation_does_not_recurse():
+    # A result-closer token sends the explicit-marker masker back into auto-detection.
+    tok = _tokenizer(INKLING_SPECIALS + ("[/TOOL_RESULTS]",))
+    tok.chat_template = INKLING
+    renders = []
+    render = tok.apply_chat_template
+    tok.apply_chat_template = lambda *a, **k: renders.append(1) or render(*a, **k)
+    ins, res = get_chat_template_parts(tok)
+    assert res == "<|message_model|>", res
+    assert len(renders) < 60, len(renders)
+
+
+def _parallel_calls_trained(tok, user_content = "Q", **kw):
+    calls = [{"type": "function", "function": {"name": name, "arguments": {}}} for name in ("fnone", "fntwo")]
+    msgs = [{"role": "user", "content": user_content}, {"role": "assistant", "content": "", "tool_calls": calls}]
+    ids = tok(tok.apply_chat_template(msgs, tokenize = False), add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, tokenizer = tok, return_function = True, last_response_only = True, **kw)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    return tok.decode([i for i, label in zip(ids, labels) if label != -100])
+
+
+def test_parts_are_joined_when_the_user_needs_structured_content():
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING_EMPTY_TEXT.replace(
+        "{%- if m['role'] == 'user' %}{{ '<|message_user|><|content_text|>' + m['content'] + '<|end_message|>' }}",
+        "{%- if m['role'] == 'user' %}{%- if m['content'] is string %}{{ raise_exception('parts only') }}{%- endif %}"
+        "{{ '<|message_user|><|content_text|>' + m['content'][0]['text'] + '<|end_message|>' }}",
+    )
+    trained = _parallel_calls_trained(tok, [{"type": "text", "text": "Q"}])
+    assert "fnone" in trained and "fntwo" in trained, trained
+
+
+def test_parts_are_joined_on_the_vision_collator():
+    from datasets import Dataset
+
+    class Processor:
+        def __init__(self, tok):
+            self.tokenizer, self.image_processor, self.chat_template = tok, object(), tok.chat_template
+        def apply_chat_template(self, *a, **k):
+            return self.tokenizer.apply_chat_template(*a, **k)
+
+    class UnslothVisionDataCollator:
+        def __init__(self, processor):
+            self.processor, self.image_processor = processor, processor.image_processor
+
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING_EMPTY_TEXT
+    processor = Processor(tok)
+    trainer = type("Trainer", (), {})()
+    trainer.data_collator = UnslothVisionDataCollator(processor)
+    trainer.train_dataset, trainer.eval_dataset = Dataset.from_dict({"messages": [[{"role": "user", "content": "Q"}]]}), None
+    trainer.processing_class = processor
+    trainer.args = type("Args", (), {"packing": False})()
+    train_on_responses_only(trainer, last_response_only = True)
+    calls = [{"type": "function", "function": {"name": name, "arguments": {}}} for name in ("fnone", "fntwo")]
+    msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": "", "tool_calls": calls}]
+    ids = tok(tok.apply_chat_template(msgs, tokenize = False), add_special_tokens = False).input_ids
+    labels = trainer.data_collator.train_on_responses_only({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert "fnone" in trained and "fntwo" in trained, trained
+
+
+def test_turn_terminator_before_a_shared_closer_ends_the_turn():
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING.replace("'<|content_model_end_sampling|>'", "'<|content_model_end_sampling|><|end_message|>'")
+    msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": "AONE"}, {"role": "assistant", "content": "ATWO"}]
+    ids = tok(tok.apply_chat_template(msgs, tokenize = False), add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, tokenizer = tok, return_function = True, last_response_only = True)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert "ATWO" in trained and "AONE" not in trained, trained
+
+
+def test_an_earlier_turns_terminator_does_not_split_the_last_turn():
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING_EMPTY_TEXT
+    calls = [{"type": "function", "function": {"name": name, "arguments": {}}} for name in ("fnone", "fntwo")]
+    msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": "AONE"},
+            {"role": "assistant", "content": "", "tool_calls": calls}]
+    ids = tok(tok.apply_chat_template(msgs, tokenize = False), add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, tokenizer = tok, return_function = True, last_response_only = True)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert trained == "<|content_text|><|end_message|><|message_model|><|content_invoke_tool_json|>fnone<|end_message|>" \
+                      "<|message_model|><|content_invoke_tool_json|>fntwo<|end_message|><|content_model_end_sampling|>", trained
+
+
+def test_parts_are_joined_when_string_user_content_is_dropped():
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING_EMPTY_TEXT.replace(
+        "{%- if m['role'] == 'user' %}{{ '<|message_user|><|content_text|>' + m['content'] + '<|end_message|>' }}",
+        "{%- if m['role'] == 'user' %}{{ '<|message_user|><|content_text|>' + "
+        "(m['content'][0]['text'] if m['content'] is not string else '') + '<|end_message|>' }}",
+    )
+    trained = _parallel_calls_trained(tok, [{"type": "text", "text": "Q"}])
+    assert "fnone" in trained and "fntwo" in trained, trained
+
+
+def test_parts_are_joined_when_calls_need_tool_schemas():
+    tok = _tokenizer(INKLING_SPECIALS)
+    tok.chat_template = INKLING_EMPTY_TEXT.replace("reasoning_content", "reasoning").replace(
+        "{%- for c in m['tool_calls'] %}",
+        "{%- for c in m['tool_calls'] %}{%- if c['function']['name'] not in (tools or []) | map(attribute='function') "
+        "| map(attribute='name') | list %}{{ raise_exception('undeclared tool') }}{%- endif %}",
+    )
+    calls = [{"type": "function", "function": {"name": name, "arguments": {}}} for name in ("fnone", "fntwo")]
+    tools = [{"type": "function", "function": {"name": name, "description": "d",
+              "parameters": {"type": "object", "properties": {}}}} for name in ("fnone", "fntwo")]
+    msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": "", "tool_calls": calls}]
+    ids = tok(tok.apply_chat_template(msgs, tools = tools, tokenize = False), add_special_tokens = False).input_ids
+    fn = train_on_responses_only(None, tokenizer = tok, return_function = True, last_response_only = True)
+    labels = fn({"input_ids": [ids]})["labels"][0]
+    trained = tok.decode([i for i, label in zip(ids, labels) if label != -100])
+    assert "fnone" in trained and "fntwo" in trained, trained
 
 
 if __name__ == "__main__":
