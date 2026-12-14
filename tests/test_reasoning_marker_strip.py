@@ -209,10 +209,6 @@ def test_prefilled_newline_opener_masked():
     assert _think_trained(tok, ins, res, FIELD_MSGS, train_on_responses_only) == [False, False]
 
 
-if __name__ == "__main__":
-    raise SystemExit(pytest.main([__file__, "-v", "-s"]))
-
-
 def test_prefilled_opener_masked_inline_reasoning():
     tok, get_chat_template_parts, train_on_responses_only = _setup()
     tok.chat_template = INLINE_PREFILL
@@ -222,3 +218,7 @@ def test_prefilled_opener_masked_inline_reasoning():
     assert tr("REASONTWO") and tr("ANSWERTWO") and tr("ANSWERONE")
     assert not tr("Q1 alpha") and not tr("Q2 bravo")
     assert _think_trained(tok, ins, res, REASON_MSGS, train_on_responses_only) == [False, False]
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v", "-s"]))
