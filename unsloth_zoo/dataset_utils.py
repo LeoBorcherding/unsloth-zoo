@@ -2854,6 +2854,11 @@ def _prompt_completion_boundary(prompt_ids, pc_ids, anchor = _PROMPT_COMPLETION_
             if p[i + k : i + k + anchor] == q[j : j + anchor] and run(k) > e: d, e = k, run(k)
         i, j, deleted = i + d + e, j + e, True
     kind = "deleted" if deleted else "diverge"
+    if deleted and i == len(p):
+        # A merged or rewritten id just before a turn header can match the end of a later turn, so a skip reaches the
+        # prompt's end too early: move to a later end in pc_ids only if it agrees with more of the prompt's tail.
+        z = _z_function(p[::-1] + [None] + q[::-1])
+        j = max(range(j, len(q) + 1), key = lambda t: z[len(p) + len(q) - t + 1] if t <= len(q) else 0)
     # A short unmatched tail is a merged token or prompt-only closing tokens (Gemma 4 "<turn|>\n", DeepSeek-R1
     # "<think>\n"). A long one is a rewrite we cannot line up (Mistral v0.3 drops the system text and re-spaces the
     # next word): start after the place in pc_ids that matches the most of the prompt's tail, so an earlier turn's

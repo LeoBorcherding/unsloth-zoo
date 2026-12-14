@@ -150,6 +150,11 @@ def test_boundary_skips_spans_the_template_deleted_from_the_prompt():
     ) == 11
     # A deleted span, then the prompt's last token merges with the completion.
     assert _prompt_completion_boundary([1, 2, 8, 9, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 10, 11]) == 6
+    # [10, 11] merges into [4] before a header; [4, 2, 3, 1] also ends the last turn, so the skip alone stops at 13.
+    assert _prompt_completion_boundary(
+        [21, 28, 22, 12, 19, 2, 8, 20, 10, 11, 34, 2, 3, 1, 11, 38, 14, 4, 2, 3, 1],
+        [21, 28, 22, 12, 19, 2, 8, 20, 10, 4, 2, 3, 1, 11, 38, 14, 4, 2, 3, 1, 59, 55, 45],
+    ) == 20
     # [0, 1] is deleted before a run of 1s: the shortest skip lines up an anchor straddling the span's end.
     assert _prompt_completion_boundary([0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], [0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1]) == 10
     # The prompt's last turn repeats the ids after the deleted [6]; the shortest skip stays the right one.
