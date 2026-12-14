@@ -280,19 +280,3 @@ def test_init_applies_rocblas_env_defaults_without_overriding():
     init = (ROOT / "unsloth_zoo" / "__init__.py").read_text(encoding = "utf-8")
     assert "_rocm_blas.rocblas_env_defaults(_rocm_arch)" in init
     assert "if k not in os.environ" in init
-    assert "_rocm_blas.warn_if_rocblas_env_late(_torch, _rocblas_env)" in init
-
-
-def _torch_cuda_started(initialized):
-    return types.SimpleNamespace(cuda = types.SimpleNamespace(is_initialized = lambda: initialized))
-
-
-def test_rocblas_env_warns_when_handles_predate_import():
-    with pytest.warns(UserWarning, match = "ROCBLAS_USE_HIPBLASLT=0"):
-        rb.warn_if_rocblas_env_late(_torch_cuda_started(True), {"ROCBLAS_USE_HIPBLASLT": "0"})
-
-
-@pytest.mark.parametrize("initialized, env", [(False, {"ROCBLAS_USE_HIPBLASLT": "0"}), (True, {})])
-def test_rocblas_env_silent_when_set_in_time_or_not_set(initialized, env, recwarn):
-    rb.warn_if_rocblas_env_late(_torch_cuda_started(initialized), env)
-    assert not recwarn.list

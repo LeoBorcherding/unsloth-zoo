@@ -557,10 +557,7 @@ if not _SKIP_GPU_INIT:
             os.environ.setdefault("TORCH_BLAS_PREFER_HIPBLASLT", "0")
             os.environ.setdefault("TORCH_BLAS_PREFER_CUBLASLT", "0")
             os.environ.setdefault("DISABLE_ADDMM_HIP_LT", "1")
-        _rocblas_env = {k: v for k, v in _rocblas_env.items() if k not in os.environ}
-        os.environ.update(_rocblas_env)
-        if _torch is not None:
-            _rocm_blas.warn_if_rocblas_env_late(_torch, _rocblas_env)
+        os.environ.update({k: v for k, v in _rocblas_env.items() if k not in os.environ})
         if _backend == "rocblas" and _sys.platform != "win32" and _torch is not None:
             _rocm_blas.set_blas_backend(_torch, "rocblas")
         elif _backend == "hipblaslt" and _torch is not None:

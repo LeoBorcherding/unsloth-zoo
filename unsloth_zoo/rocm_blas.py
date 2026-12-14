@@ -48,7 +48,6 @@ __all__ = [
     "ROCBLAS_TENSILE_ARCHES",
     "rocblas_env_defaults",
     "runs_rocblas",
-    "warn_if_rocblas_env_late",
     "user_wants_lt",
 ]
 
@@ -65,6 +64,7 @@ HIPBLASLT_TRAINING_ARCHES = frozenset({"gfx1151"})
 HIPBLASLT_TRAINING_MIN_HIP = (7, 13)
 # rocBLAS itself defaults to hipBLASLt on gfx12 unless ROCBLAS_USE_HIPBLASLT=0, so a torch-level rocBLAS choice
 # still runs hipBLASLt Tensile kernels there. gfx1200: those fault in QLoRA backward (unsloth#18403).
+# rocBLAS reads it per handle, so it only reaches handles made after import (GEMMs before `import unsloth` keep hipBLASLt).
 ROCBLAS_TENSILE_ARCHES = frozenset({"gfx1200"})
 # user_pinned is read before the import block's own TORCH_BLAS_PREFER_* setdefaults.
 ROCM_BLAS_STATE = {}
@@ -171,24 +171,6 @@ def _warn_not_applied(backend):
         f"Set TORCH_BLAS_PREFER_HIPBLASLT={'1' if backend == 'hipblaslt' else '0'} before starting Python instead.",
         stacklevel = 2,
     )
-
-
-def warn_if_rocblas_env_late(torch_module, env):
-    """rocBLAS reads ROCBLAS_USE_HIPBLASLT per handle, so handles torch made before this import keep hipBLASLt."""
-    if not env:
-        return
-    try:
-        started = torch_module.cuda.is_initialized()
-    except Exception:
-        return
-    if started:
-        import warnings
-        pins = " ".join(f"{k}={v}" for k, v in env.items())
-        warnings.warn(
-            f"Unsloth: GPU work ran before unsloth was imported, so rocBLAS handles made then ignore {pins} "
-            f"and can still fault on this GPU (unsloth#18403). Import unsloth first, or set {pins} before starting Python.",
-            stacklevel = 2,
-        )
 
 
 def _arch_name(props):
