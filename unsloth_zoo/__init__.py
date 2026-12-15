@@ -548,28 +548,23 @@ if not _SKIP_GPU_INIT:
             _torch = None
         _rocm_arch = _rocm_blas.rocm_arch(_torch) if _torch is not None else ""
         _rocm_blas.ROCM_BLAS_STATE["arch"] = _rocm_arch
-        # Before the setdefaults below, which training must not read as a user pin.
+        # Before the setdefaults below, which must not read as a user pin.
         _rocm_blas.ROCM_BLAS_STATE["user_pinned"] = _rocm_blas.user_pinned()
+        _rocblas_env = _rocm_blas.rocblas_env_defaults(_rocm_arch)
         _backend = _rocm_blas.import_backend(_rocm_arch)
         _rocm_blas.ROCM_BLAS_STATE["import"] = _backend
-        _user_wants_lt = any(
-            os.environ.get(_k, "").strip().lower() in ("1", "on", "true", "yes")
-            for _k in _rocm_blas.USER_PINS
-        )
-        if _backend == "rocblas" or (
-            _backend is None and _rocm_arch in _rocm_blas.RDNA_ARCHES and not _user_wants_lt
-            and _rocm_blas.prefer_rocblas_flag() is not False
-        ):
+        if _rocm_blas.runs_rocblas(_rocm_arch):
             os.environ.setdefault("TORCH_BLAS_PREFER_HIPBLASLT", "0")
             os.environ.setdefault("TORCH_BLAS_PREFER_CUBLASLT", "0")
             os.environ.setdefault("DISABLE_ADDMM_HIP_LT", "1")
+        os.environ.update({k: v for k, v in _rocblas_env.items() if k not in os.environ})
         if _backend == "rocblas" and _sys.platform != "win32" and _torch is not None:
             _rocm_blas.set_blas_backend(_torch, "rocblas")
         elif _backend == "hipblaslt" and _torch is not None:
             _rocm_blas.ROCM_BLAS_STATE["applied"] = _rocm_blas.set_blas_backend(_torch, "hipblaslt")
             if not _rocm_blas.ROCM_BLAS_STATE["applied"]:
                 _rocm_blas._warn_not_applied("hipblaslt")
-        del _torch, _rocm_arch, _sys, _rocm_blas, _backend, _user_wants_lt
+        del _torch, _rocm_arch, _sys, _rocm_blas, _backend, _rocblas_env
     del remove_expandable_segments, delete_key, IS_HIP_RUNTIME, IS_TORCH_2_10_OR_NEWER, IS_WSL_OR_WINDOWS, IS_TORCH_ROCM_BUILD, major_torch, minor_torch, torch_version, torch_version_raw, importlib_version, find_spec
     del clean_expandable_segments_value
     del expandable_segments_unsupported, EXPANDABLE_SEGMENTS_UNSUPPORTED

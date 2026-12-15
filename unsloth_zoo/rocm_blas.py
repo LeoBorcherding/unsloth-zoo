@@ -45,6 +45,10 @@ __all__ = [
     "set_blas_backend",
     "apply_training_blas_backend",
     "ROCM_BLAS_STATE",
+    "ROCBLAS_TENSILE_ARCHES",
+    "rocblas_env_defaults",
+    "runs_rocblas",
+    "user_wants_lt",
 ]
 
 ENV = "UNSLOTH_ROCM_PREFER_ROCBLAS"
@@ -58,6 +62,10 @@ RDNA_ARCHES = frozenset({
 # Measured archs only; widen with evidence.
 HIPBLASLT_TRAINING_ARCHES = frozenset({"gfx1151"})
 HIPBLASLT_TRAINING_MIN_HIP = (7, 13)
+# rocBLAS itself defaults to hipBLASLt on gfx12 unless ROCBLAS_USE_HIPBLASLT=0, so a torch-level rocBLAS choice
+# still runs hipBLASLt Tensile kernels there. gfx1200: those fault in QLoRA backward (unsloth#18403).
+# rocBLAS reads it per handle, so it only reaches handles made after import (GEMMs before `import unsloth` keep hipBLASLt).
+ROCBLAS_TENSILE_ARCHES = frozenset({"gfx1200"})
 # user_pinned is read before the import block's own TORCH_BLAS_PREFER_* setdefaults.
 ROCM_BLAS_STATE = {}
 
@@ -89,6 +97,28 @@ def import_backend(arch, environ = None):
     if arch not in RDNA_ARCHES or _user_pinned(environ):
         return None
     return "hipblaslt" if prefer_rocblas_flag(environ) is False else "rocblas"
+
+
+def user_wants_lt(environ = None):
+    environ = environ if environ is not None else os.environ
+    return any(environ.get(k, "").strip().lower() in ("1", "on", "true", "yes") for k in USER_PINS)
+
+
+def runs_rocblas(arch, environ = None):
+    """True when torch ends up on rocBLAS at import: our own choice, or a user pin that selects it."""
+    environ = environ if environ is not None else os.environ
+    if arch not in RDNA_ARCHES:
+        return False
+    if _user_pinned(environ):
+        return not user_wants_lt(environ)
+    return import_backend(arch, environ) == "rocblas"
+
+
+def rocblas_env_defaults(arch, environ = None):
+    """Env setdefaults that make a rocBLAS route run rocBLAS's own Tensile kernels."""
+    if arch in ROCBLAS_TENSILE_ARCHES and runs_rocblas(arch, environ):
+        return {"ROCBLAS_USE_HIPBLASLT": "0"}
+    return {}
 
 
 def _version_at_least(version, minimum):

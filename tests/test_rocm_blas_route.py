@@ -255,3 +255,28 @@ def test_mixed_arch_host_decides_for_every_device(monkeypatch, archs, arch, imp,
     assert rb.import_backend(arch) == imp
     monkeypatch.setattr(rb, "ROCM_BLAS_STATE", {})
     assert rb.apply_training_blas_backend(torch) == train
+
+
+@pytest.mark.parametrize("arch, env, want", [
+    ("gfx1200", {}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_HIPBLASLT": "0"}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_CUBLASLT": "0"}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_HIPBLASLT": "1"}, {}),
+    ("gfx1200", {"UNSLOTH_ROCM_PREFER_ROCBLAS": "0"}, {}),
+    # A pin always wins over UNSLOTH_ROCM_PREFER_ROCBLAS: torch stays on rocBLAS, so rocBLAS needs the default too.
+    ("gfx1200", {"TORCH_BLAS_PREFER_HIPBLASLT": "0", "UNSLOTH_ROCM_PREFER_ROCBLAS": "0"}, {"ROCBLAS_USE_HIPBLASLT": "0"}),
+    ("gfx1200", {"TORCH_BLAS_PREFER_HIPBLASLT": "1", "UNSLOTH_ROCM_PREFER_ROCBLAS": "1"}, {}),
+    ("gfx1201", {}, {}),
+    ("gfx1151", {}, {}),
+    ("gfx942", {}, {}),
+])
+def test_rocblas_env_defaults_keep_gfx1200_off_hipblaslt(arch, env, want):
+    # rocBLAS routes gfx12 GEMMs to hipBLASLt unless ROCBLAS_USE_HIPBLASLT=0; gfx1200 faults there (unsloth#18403).
+    # A user pin that selects rocBLAS (TORCH_BLAS_PREFER_HIPBLASLT=0) needs it too.
+    assert rb.rocblas_env_defaults(arch, env) == want
+
+
+def test_init_applies_rocblas_env_defaults_without_overriding():
+    init = (ROOT / "unsloth_zoo" / "__init__.py").read_text(encoding = "utf-8")
+    assert "_rocm_blas.rocblas_env_defaults(_rocm_arch)" in init
+    assert "if k not in os.environ" in init
