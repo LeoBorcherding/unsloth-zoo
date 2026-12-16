@@ -1733,6 +1733,21 @@ def _gc_keep_base_slot(module, checkpoint_call = None):
     return keep_base_slot(module, checkpoint_call)
 
 
+def _add_scaled_lora(out, lora_delta, scaling):
+    """out + lora_delta * scaling with the same bits. Eager, it is written into lora_delta when that owns its storage
+    and matches out's shape and dtype (the grouped GEMMs save their inputs, never their output), so no full-size
+    temporary is made. `out` is never written: a kept checkpoint base can share its storage. Traced, inductor fuses
+    the plain expression anyway."""
+    if (
+        not torch.compiler.is_compiling() and lora_delta._base is None
+        and lora_delta.shape == out.shape and lora_delta.dtype == out.dtype and lora_delta.is_contiguous()
+        and not (lora_delta.is_leaf and lora_delta.requires_grad)
+        and not (torch.is_tensor(scaling) and scaling.requires_grad)
+    ):
+        return lora_delta.mul_(scaling).add_(out)
+    return out + lora_delta * scaling
+
+
 def _moe_base_and_lora(inputs, offsets, weight_provider, recompute, plan, lora, source, keep_slot, proj):
     """One projection's base grouped GEMM: (output, LoRA still to add). Kept-base replay first, then the LoRA fold,
     else the plain base GEMM with the LoRA left to the separated path. Traced code never keeps (the checkpoint
@@ -7007,7 +7022,7 @@ def forward_native_grouped_mm(
                         )
                     prev_offset = end
 
-            mm1_out = mm1_out + lora_delta * scaling
+            mm1_out = _add_scaled_lora(mm1_out, lora_delta, scaling)
 
         if hasattr(self, "gate_up_proj_bias") and self.gate_up_proj_bias is not None:
             # repeat_interleave without output_size= forces a D2H sync; sorted_indices is already in expert order, so
@@ -7184,7 +7199,7 @@ def forward_native_grouped_mm(
                         )
                     prev_offset = end
 
-            mm2_out = mm2_out + lora_delta * scaling
+            mm2_out = _add_scaled_lora(mm2_out, lora_delta, scaling)
 
         if hasattr(self, "down_proj_bias") and self.down_proj_bias is not None:
             # Capture-safe gather; see gate_up_proj_bias above.

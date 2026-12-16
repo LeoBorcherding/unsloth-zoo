@@ -660,3 +660,75 @@ def test_traced_call_keeps_the_plan_and_the_fit_table(monkeypatch):
     assert seen == [2, 2]
     assert fit == {key: [1, 5]}
     assert plan.splits is None
+
+
+def _old_lora_add(out, lora_delta, scaling):
+    return out + lora_delta * scaling
+
+
+def test_scaled_lora_add_in_place_matches_and_keeps_the_base(monkeypatch):
+    """The LoRA add writes into the delta, never into the base (a kept checkpoint base shares its storage): same
+    bits and grads as out + delta * scaling, and a view, a traced call or another dtype keep the plain expression."""
+    torch.manual_seed(3)
+    base = torch.randn(12, H, dtype = torch.bfloat16, device = DEVICE)
+    x = torch.randn(12, RANK, dtype = torch.bfloat16, device = DEVICE)
+    b = torch.randn(RANK, H, dtype = torch.bfloat16, device = DEVICE)
+
+    def run(add):
+        xg, bg, kept = x.clone().requires_grad_(), b.clone().requires_grad_(), base.clone()
+        out = add(kept, xg @ bg, 2.0)
+        out.float().square().sum().backward()
+        return out.detach(), xg.grad, bg.grad, kept
+
+    want = run(_old_lora_add)
+    got = run(mu._add_scaled_lora)
+    for g, w in zip(got, want):
+        assert torch.equal(g, w)
+    assert torch.equal(got[3], base)   # the base was not written
+
+    delta = torch.randn(12, H, dtype = torch.bfloat16, device = DEVICE)
+    assert mu._add_scaled_lora(base, delta, 2.0).data_ptr() == delta.data_ptr()
+    padded = torch.randn(12, H + 8, dtype = torch.bfloat16, device = DEVICE)
+    view = padded[:, :H]
+    before = padded.clone()
+    assert torch.equal(mu._add_scaled_lora(base, view, 2.0), _old_lora_add(base, view, 2.0))
+    assert torch.equal(padded, before)
+    rows = padded.reshape(-1)[: 12 * H].view(12, H)   # contiguous, but a view of a larger buffer
+    assert mu._add_scaled_lora(base, rows, 2.0).data_ptr() != rows.data_ptr()
+    assert torch.equal(padded, before)
+    wide = delta.float()
+    assert mu._add_scaled_lora(base, wide, 2.0).data_ptr() != wide.data_ptr()
+    with monkeypatch.context() as traced:
+        traced.setattr(mu.torch.compiler, "is_compiling", lambda: True)
+        assert mu._add_scaled_lora(base, delta, 2.0).data_ptr() != delta.data_ptr()
+
+
+@pytest.mark.parametrize("checkpointed", [False, True])
+def test_separated_lora_add_in_place_matches_through_the_experts(checkpointed, monkeypatch):
+    """Through forward_native_grouped_mm (and its checkpoint replay), the in-place LoRA add gives the old output and
+    grads bit for bit."""
+    from torch.utils.checkpoint import checkpoint
+
+    experts = _Experts(True)
+    hidden, top_k_index, top_k_weights, lora = _routed_all(32, monkeypatch)
+    if checkpointed:
+        real_forward = mu.forward_native_grouped_mm
+        monkeypatch.setattr(mu, "forward_native_grouped_mm", lambda self, h, idx, w: checkpoint(
+            real_forward, self, h, idx, w, use_reentrant = False,
+        ))
+    in_place = []
+    real_add = mu._add_scaled_lora
+
+    def counting(out, lora_delta, scaling):
+        result = real_add(out, lora_delta, scaling)
+        in_place.append(result.data_ptr() == lora_delta.data_ptr())
+        return result
+
+    monkeypatch.setattr(mu, "_add_scaled_lora", _old_lora_add)
+    want_out, want_grads = _run(experts, hidden, top_k_index, top_k_weights, lora, monkeypatch)
+    monkeypatch.setattr(mu, "_add_scaled_lora", counting)
+    out, grads = _run(experts, hidden, top_k_index, top_k_weights, lora, monkeypatch)
+    assert torch.equal(out, want_out)
+    for got, want in zip(grads, want_grads):
+        assert torch.equal(got, want)
+    assert in_place and all(in_place)
