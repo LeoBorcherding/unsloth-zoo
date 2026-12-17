@@ -164,6 +164,19 @@ def test_nf4_dequant_passes(monkeypatch):
         assert len(n) == want, (keep, len(n))
 
 
+def test_auto_budget_follows_the_per_process_memory_cap(monkeypatch):
+    """4% of what set_per_process_memory_fraction leaves this process, not of the whole card."""
+    from types import SimpleNamespace
+    monkeypatch.delenv("UNSLOTH_MOE_GC_KEEP_BASE_MB", raising = False)
+    total = int(94.97 * 2**30)
+    monkeypatch.setattr(KB, "_BUDGET_CACHE", {})
+    monkeypatch.setattr(torch.cuda, "get_device_properties", lambda index = None: SimpleNamespace(total_memory = total))
+    monkeypatch.setattr(torch.cuda, "get_per_process_memory_fraction", lambda index = None: 0.25, raising = False)
+    assert KB.keep_base_budget_bytes(torch.device("cuda", 0)) == int(total * 0.04 * 0.25)
+    monkeypatch.setattr(torch.cuda, "get_per_process_memory_fraction", lambda index = None: 1.0, raising = False)
+    assert KB.keep_base_budget_bytes(torch.device("cuda", 0)) == int(total * 0.04)
+
+
 @needs_gpu
 def test_budget_evicts_oldest_and_stays_exact(monkeypatch):
     monkeypatch.setenv("UNSLOTH_MOE_LORA_FOLD", "0")

@@ -31,6 +31,7 @@ import importlib
 import importlib.util
 from typing import Optional, Tuple
 from torch.autograd import Function
+from unsloth_zoo.memory_budget import cuda_process_fraction
 from unsloth_zoo.mlx import is_mlx_available
 from unsloth_zoo.rocm_build import is_rocm_torch
 from unsloth_zoo.mxfp4_dequant import is_mxfp4_expert_param
@@ -1842,7 +1843,18 @@ def _device_headroom_bytes(index):
     and retries with before failing). The allocator stats are read only when the driver reading alone is short; both
     cost host time (mem_get_info ~0.2 ms), never a device sync."""
     free = torch.cuda.mem_get_info(index)[0]
+    fraction = cuda_process_fraction(index)
+    if fraction < 1.0:
+        # The allocator refuses new segments past fraction * total, however much the driver has free.
+        free = min(free, max(int(_device_total_bytes(index) * fraction) - torch.cuda.memory_reserved(index), 0))
     return free, lambda: free + max(torch.cuda.memory_reserved(index) - torch.cuda.memory_allocated(index), 0)
+
+
+def _device_total_bytes(index):
+    total = _DEVICE_TOTAL_BYTES.get(index)
+    if total is None:
+        total = _DEVICE_TOTAL_BYTES[index] = torch.cuda.get_device_properties(index).total_memory
+    return total
 
 
 class _TorchCheckpointRecord:
@@ -1916,7 +1928,7 @@ def _auto_dequant_decide_chunk(splits, dtype, experts_module, device, experts_ne
     stack E); the scratch is that many experts of the largest projection.
     UNSLOTH_MOE_DEQUANT_MAX_MB set: a hard cap, chunk whenever the scratch exceeds it.
     Otherwise only experts classes declaring `_unsloth_dequant_scratch_fraction` (Inkling 2) take part, with a cap of
-    that share of the card. Chunking costs a host sync per call and disables the kept checkpoint base, so it engages
+    that share of the memory this process may use (the card, or set_per_process_memory_fraction's part of it). Chunking costs a host sync per call and disables the kept checkpoint base, so it engages
     only on need: the scratch is over twice the cap AND it does not fit the device right now (twice the scratch, for
     the dequant plus a cast or transposed copy, plus one cap of slack, above the free memory). Every call reads again,
     so a transient shortfall clears once the stack fits; a checkpoint replay instead reuses its own first pass's
@@ -1937,10 +1949,7 @@ def _auto_dequant_decide_chunk(splits, dtype, experts_module, device, experts_ne
     if cap is not None:
         return 0 if scratch <= cap else max(1, int(cap // per_expert))
     index = device.index if device.index is not None else torch.cuda.current_device()
-    total = _DEVICE_TOTAL_BYTES.get(index)
-    if total is None:
-        total = _DEVICE_TOTAL_BYTES[index] = torch.cuda.get_device_properties(index).total_memory
-    cap = fraction * total
+    cap = fraction * _device_total_bytes(index) * cuda_process_fraction(index)
     if cap <= 0 or scratch <= 2 * cap:
         return 0
     want = 2 * scratch + cap

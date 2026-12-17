@@ -26,8 +26,8 @@ the same tensors bit for bit; with the folded LoRA (moe_lora_fold) both passes a
 kept base the same way.
 
 Memory: kept outputs live from a layer's first pass to its replay, so all of them coexist at the start of
-backward. They are capped at UNSLOTH_MOE_GC_KEEP_BASE_MB per device (default auto: 4% of the device's total
-memory); past the cap the oldest kept outputs (earliest layers, replayed last) are dropped and recomputed
+backward. They are capped at UNSLOTH_MOE_GC_KEEP_BASE_MB per device (default auto: 4% of what this process may use
+of the device's memory); past the cap the oldest kept outputs (earliest layers, replayed last) are dropped and recomputed
 as before. UNSLOTH_MOE_GC_KEEP_BASE=0 turns it off. Only the dequant / grouped_mm base path takes part
 (not the fused NF4 GEMM, MXFP4 or the selective dequant plan), and nothing engages while tracing."""
 
@@ -67,18 +67,18 @@ def keep_base_budget_bytes(device) -> int:
             return max(int(float(raw) * 2**20), 0)
         except ValueError:
             pass
-    key = (device.type, device.index)
-    hit = _BUDGET_CACHE.get(key)
-    if hit is None:
-        hit = 0
-        try:
-            if device.type == "cuda":
-                index = device.index if device.index is not None else torch.cuda.current_device()
-                hit = int(torch.cuda.get_device_properties(index).total_memory * _AUTO_FRACTION)
-        except Exception:
-            hit = 0
-        _BUDGET_CACHE[key] = hit
-    return hit
+    if device.type != "cuda":
+        return 0
+    try:
+        index = device.index if device.index is not None else torch.cuda.current_device()
+        total = _BUDGET_CACHE.get(index)
+        if total is None:
+            total = _BUDGET_CACHE[index] = torch.cuda.get_device_properties(index).total_memory
+        # Read live: set_per_process_memory_fraction can cap the process after the first call.
+        from unsloth_zoo.memory_budget import cuda_process_fraction
+        return int(total * _AUTO_FRACTION * cuda_process_fraction(index))
+    except Exception:
+        return 0
 
 
 def kept_base_bytes(device = None) -> int:

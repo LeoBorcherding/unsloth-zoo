@@ -353,6 +353,23 @@ def test_auto_chunking_waits_for_memory_need(monkeypatch):
     assert mu._auto_dequant_chunk_experts(MINI, torch.float16, _Flagged(), cuda0, experts_needed = 16) == 0
 
 
+def test_per_process_memory_cap_plans_like_the_capped_card(monkeypatch):
+    """A 95 GiB card held to 22.03 GiB by set_per_process_memory_fraction chunks Mini like an L4: the cap is a share
+    of the allowed memory and the headroom is what the allocator may still reserve, not the driver's free bytes."""
+    monkeypatch.delenv("UNSLOTH_MOE_DEQUANT_MAX_MB", raising = False)
+    total, allowed = int(94.97 * 2**30), 22.03 * 2**30
+    monkeypatch.setitem(mu._DEVICE_TOTAL_BYTES, 0, total)
+    monkeypatch.setattr(torch.cuda, "get_per_process_memory_fraction", lambda index = None: allowed / total, raising = False)
+    monkeypatch.setattr(torch.cuda, "mem_get_info", lambda index = None: (int(73.3 * 2**30), total))
+    monkeypatch.setattr(torch.cuda, "memory_reserved", lambda index = None: int(21.9 * 2**30))
+    monkeypatch.setattr(torch.cuda, "memory_allocated", lambda index = None: int(20.59 * 2**30))
+    free, with_cached = mu._device_headroom_bytes(0)
+    assert free == int(total * (allowed / total)) - int(21.9 * 2**30)
+    assert with_cached() == free + int(21.9 * 2**30) - int(20.59 * 2**30)
+    chunk = mu._auto_dequant_chunk_experts(MINI, torch.float16, _Flagged(), torch.device("cuda", 0))
+    assert chunk == int(0.025 * allowed // (2304 * 2304 * 2)) == 55
+
+
 def test_a_transient_shortfall_clears_once_memory_is_back(monkeypatch):
     """A transient memory shortfall must not chunk a device for good; replays keep the first decision."""
     monkeypatch.delenv("UNSLOTH_MOE_DEQUANT_MAX_MB", raising = False)
