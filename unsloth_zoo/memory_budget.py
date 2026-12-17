@@ -29,6 +29,7 @@ __all__ = [
     "_default_target_gb",
     "_host_target_gb",
     "cuda_usable_bytes",
+    "cuda_process_fraction",
     "host_memory_bytes",
 ]
 
@@ -76,6 +77,18 @@ def _default_target_gb(device = None):
         except Exception:
             return 4.0
     return _host_target_gb()
+pass
+
+def cuda_process_fraction(index = None):
+    """`set_per_process_memory_fraction`'s cap on a CUDA / HIP device (None = current); 1.0 when unset or unreadable."""
+    get_fraction = getattr(torch.cuda, "get_per_process_memory_fraction", None)
+    if get_fraction is None:
+        return 1.0
+    try:
+        fraction = float(get_fraction(index))
+    except Exception:
+        return 1.0
+    return fraction if 0.0 < fraction < 1.0 else 1.0
 pass
 
 def cuda_usable_bytes(index = None):
