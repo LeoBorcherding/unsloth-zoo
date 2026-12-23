@@ -348,6 +348,53 @@ def _registration_budget(used):
         return budget
 
 
+def _missing_bytes(buf, ends):
+    """For each of the nondecreasing `ends`, bytes of byte tensor `buf[:end]` on pages not in RAM (mincore): what
+    page-locking that prefix would fault back in or commit. None where residency can't be read."""
+    if not ends or ends[-1] <= 0:
+        return [0] * len(ends)
+    if not sys.platform.startswith("linux"):
+        return None
+    try:
+        import ctypes
+        page = os.sysconf("SC_PAGE_SIZE")
+        lo = buf.data_ptr()
+        off = lo % page
+        pages = (off + ends[-1] + page - 1) // page
+        vec = (ctypes.c_ubyte * pages)()
+        mincore = ctypes.CDLL(None, use_errno = True).mincore
+        mincore.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p]
+        mincore.restype = ctypes.c_int
+        if mincore(lo - off, pages * page, vec) != 0:
+            return None
+        flags = torch.frombuffer(vec, dtype = torch.uint8).bitwise_and(1)
+    except Exception:
+        return None
+    # Each page counts once, toward the first prefix that touches it.
+    out, done, out_pages = [], 0, 0
+    for e in ends:
+        upto = (off + e + page - 1) // page if e > 0 else 0
+        if upto > done:
+            out_pages += (upto - done) - int(flags[done:upto].sum())
+            done = upto
+        out.append(min(e, out_pages * page))
+    return out
+
+
+def _pins_in_place(budget):
+    """Linux host with swap and RAM to spare: page-locking a written page that is in RAM takes no new RAM, so only
+    the pages it would fault back in count against the budget. Below the reserve nothing new is credited."""
+    return budget >= 0 and os.name != "nt" and _host_swaps()
+
+
+def _pin_end(buf, ends, budget):
+    """Largest packed end of `buf` that fits the registration budget."""
+    missing = _missing_bytes(buf, ends) if _pins_in_place(budget) else None
+    if missing is not None:
+        return max([e for e, m in zip(ends, missing) if m <= budget], default = 0)
+    return max([e for e in ends if e <= budget], default = 0)
+
+
 def _host_share(free):
     """This local rank's share of the host's free RAM: every local rank reads the same `free`."""
     return free // _local_world_size()
@@ -2890,10 +2937,13 @@ class BlockSwap:
     def _pin_blocks(self, bufs):
         global _PINNED_MEMORY_AVAILABLE
         budget = _registration_budget(sum(buf.numel() for buf in bufs))
+        in_place = _pins_in_place(budget)
         for buf in bufs:
             if buf.numel() == 0:
                 continue
-            if buf.numel() > budget:
+            missing = _missing_bytes(buf, [buf.numel()]) if in_place else None
+            cost = buf.numel() if missing is None else missing[0]
+            if cost > budget:
                 break
             try:
                 self._chunks.append(_Registered(buf, buf.numel()))
@@ -2901,7 +2951,7 @@ class BlockSwap:
                 _PINNED_MEMORY_AVAILABLE = False
                 break
             self.pinned_bytes += buf.numel()
-            budget -= buf.numel()
+            budget -= cost
 
     def _pack_registered(self):
         # One exact-size pageable arena, page-locked in place up to the budget (cudaHostRegister).
@@ -2950,8 +3000,7 @@ class BlockSwap:
                 self._to_disk(k, b)
         if self._compress and self._disk_tier is not None:
             used = self._promote(arena, used, ends)
-        budget = _registration_budget(used)
-        pin = max([e for e in ends if e <= budget], default = 0)
+        pin = _pin_end(arena, ends, _registration_budget(used))
         self._chunks.append(arena)
         if pin > 0:
             try:
