@@ -19,6 +19,7 @@ loaded from file since import unsloth_zoo needs unsloth, and conftest stubs torc
 
 import importlib.util
 import os
+import sys
 
 import pytest
 
@@ -520,12 +521,13 @@ def test_partial_pinning_is_announced(capsys):
     if not torch.cuda.is_available():
         print("[SKIP] CUDA not available")
         return
-    budget, swaps = _mod._pin_budget, _mod._host_swaps
-    _mod._pin_budget, _mod._host_swaps = (lambda: 0), (lambda: True)
+    # A swap host whose packed arena has been swapped out: pinning would fault every page back in.
+    budget, swaps, in_ram = _mod._pin_budget, _mod._host_swaps, getattr(_mod, "_in_ram", None)
+    _mod._pin_budget, _mod._host_swaps, _mod._in_ram = (lambda: 0), (lambda: True), (lambda buf, start, end: 0)
     try:
         sw = BlockSwap(_linear_tail(), 3, prefetch_depth = 1)
     finally:
-        _mod._pin_budget, _mod._host_swaps = budget, swaps
+        _mod._pin_budget, _mod._host_swaps, _mod._in_ram = budget, swaps, in_ram
     assert sw.pinned_bytes == 0
     assert "offload_layers pinned 0.0 of" in capsys.readouterr().out
     sw.remove()
@@ -556,6 +558,130 @@ def test_resident_arena_is_pinned_without_swap(capsys):
     assert sw2.pinned_bytes == 0
     sw.remove()
     sw2.remove()
+
+
+def _can_pin_in_place():
+    if not torch.cuda.is_available():
+        print("[SKIP] CUDA not available")
+        return False
+    if os.environ.get("UNSLOTH_DISABLE_PINNED_MEMORY", "0") == "1":
+        print("[SKIP] pinned memory disabled")
+        return False
+    if not sys.platform.startswith("linux"):
+        print("[SKIP] page residency is read with mincore on Linux only")
+        return False
+    return True
+
+
+def test_resident_arena_is_pinned_with_swap(monkeypatch, capsys):
+    # Swap on and no spare RAM after packing: the arena's pages are already in RAM, so pinning them costs nothing.
+    if not _can_pin_in_place():
+        return
+    monkeypatch.setattr(_mod, "_pin_budget", lambda: 0)
+    monkeypatch.setattr(_mod, "_host_swaps", lambda: True)
+    sw = BlockSwap(_linear_tail(), 3, prefetch_depth = 1)
+    assert sw.pinned_bytes == sw.host_bytes() > 0
+    assert all(b.host[0].is_pinned() for b in sw.blocks)
+    assert "offload_layers pinned" not in capsys.readouterr().out
+    sw.remove()
+
+
+def _swapped_from(cut):
+    """`_in_ram` for a buffer whose bytes from `cut` on are swapped out."""
+    def in_ram(buf, start, end):
+        return max(0, min(end, cut) - start)
+    return in_ram
+
+
+def test_only_the_resident_part_of_the_arena_is_credited(monkeypatch, capsys):
+    if not _can_pin_in_place():
+        return
+    monkeypatch.setattr(_mod, "_pin_budget", lambda: 0)
+    monkeypatch.setattr(_mod, "_host_swaps", lambda: True)
+    block = 1536 * 1536 * 4
+    # Back half swapped out: the first block is wholly in RAM, the second would fault half of itself back in.
+    monkeypatch.setattr(_mod, "_in_ram", _swapped_from(3 * block // 2), raising = False)
+    sw = BlockSwap(_linear_tail(), 3, prefetch_depth = 1)
+    assert sw.pinned_bytes == block
+    assert f"offload_layers pinned {block / 2**30:.1f} of" in capsys.readouterr().out
+    sw.remove()
+    # Paying for the swapped-out half of the second block from spare RAM pins it too, and no more.
+    monkeypatch.setattr(_mod, "_pin_budget", lambda: block // 2)
+    sw = BlockSwap(_linear_tail(), 3, prefetch_depth = 1)
+    assert sw.pinned_bytes == 2 * block
+    sw.remove()
+    # Front half swapped out (the oldest pages go first): the first block alone would fault pages in.
+    monkeypatch.setattr(_mod, "_pin_budget", lambda: 0)
+    monkeypatch.setattr(_mod, "_in_ram", lambda buf, start, end: max(0, end - max(start, 3 * block // 2)))
+    sw = BlockSwap(_linear_tail(), 3, prefetch_depth = 1)
+    assert sw.pinned_bytes == 0
+    sw.remove()
+
+
+def test_swap_host_below_the_reserve_pins_nothing(monkeypatch):
+    if not _can_pin_in_place():
+        return
+    monkeypatch.setattr(_mod, "_pin_budget", lambda: -1)
+    monkeypatch.setattr(_mod, "_host_swaps", lambda: True)
+    sw = BlockSwap(_linear_tail(), 3, prefetch_depth = 1)
+    assert sw.pinned_bytes == 0
+    sw.remove()
+
+
+def test_per_block_pinning_credits_resident_blocks_on_swap_hosts(monkeypatch):
+    if not _can_pin_in_place():
+        return
+    monkeypatch.setattr(_mod, "_pin_budget", lambda: 0)
+    monkeypatch.setattr(_mod, "_host_swaps", lambda: True)
+    bufs = [torch.ones(4 << 20, dtype = torch.uint8) for _ in range(3)]
+    sw = types.SimpleNamespace(_chunks = [], pinned_bytes = 0)
+    BlockSwap._pin_blocks(sw, bufs)
+    assert sw.pinned_bytes == sum(b.numel() for b in bufs)
+    assert all(b.is_pinned() for b in bufs)
+    sw._chunks.clear()
+    # The second block swapped out: pinning stops before it.
+    swapped = bufs[1].data_ptr()
+    monkeypatch.setattr(_mod, "_in_ram", lambda buf, start, end: 0 if buf.data_ptr() == swapped else end - start,
+                        raising = False)
+    sw = types.SimpleNamespace(_chunks = [], pinned_bytes = 0)
+    BlockSwap._pin_blocks(sw, bufs)
+    assert sw.pinned_bytes == bufs[0].numel()
+    sw._chunks.clear()
+
+
+def test_in_ram_reads_page_residency():
+    if not sys.platform.startswith("linux"):
+        print("[SKIP] mincore residency is Linux only")
+        return
+    n = 256 << 20
+    buf = _mod._lazy_host_empty(n)
+    untouched = _mod._in_ram(buf, 0, n)
+    assert untouched is not None and untouched < n // 4, "fresh pages are not committed until written"
+    buf.fill_(1)
+    assert _mod._in_ram(buf, 0, n) == n
+    assert _mod._in_ram(buf, 4096, 4096) == 0
+
+
+def test_pin_end_charges_only_pages_not_in_ram(monkeypatch):
+    if os.name == "nt":
+        print("[SKIP] Windows keeps its page-file budget")
+        return
+    monkeypatch.setattr(_mod, "_host_swaps", lambda: True)
+    ends = [100, 200, 200, 300]
+    buf = torch.empty(0, dtype = torch.uint8)
+    monkeypatch.setattr(_mod, "_in_ram", lambda b, start, end: end - start)
+    assert _mod._pin_end(buf, ends, 0) == 300
+    assert _mod._pin_end(buf, ends, -1) == 0, "below the reserve: nothing new is credited"
+    monkeypatch.setattr(_mod, "_in_ram", _swapped_from(150))
+    assert _mod._pin_end(buf, ends, 0) == 100
+    assert _mod._pin_end(buf, ends, 50) == 200
+    assert _mod._pin_end(buf, ends, 150) == 300
+    # Residency unreadable: every pinned byte is charged, as before.
+    monkeypatch.setattr(_mod, "_in_ram", lambda b, start, end: None)
+    assert _mod._pin_end(buf, ends, 250) == 200
+    monkeypatch.setattr(_mod, "_host_swaps", lambda: False)
+    monkeypatch.setattr(_mod, "_in_ram", lambda b, start, end: end - start)
+    assert _mod._pin_end(buf, ends, 250) == 200, "no swap: the caller's budget already counts the arena"
 
 
 def test_chunked_fallback_when_registration_is_unavailable():
