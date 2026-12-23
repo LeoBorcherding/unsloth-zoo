@@ -348,28 +348,37 @@ def _registration_budget(used):
         return budget
 
 
-def _in_ram(buf, start, end):
-    """Bytes of byte tensor `buf[start:end]` whose pages are in RAM (mincore); None where that can't be read."""
-    if end <= start:
-        return 0
+def _missing_bytes(buf, ends):
+    """For each of the nondecreasing `ends`, bytes of byte tensor `buf[:end]` on pages not in RAM (mincore): what
+    page-locking that prefix would fault back in or commit. None where residency can't be read."""
+    if not ends or ends[-1] <= 0:
+        return [0] * len(ends)
     if not sys.platform.startswith("linux"):
         return None
     try:
         import ctypes
         page = os.sysconf("SC_PAGE_SIZE")
-        lo = buf.data_ptr() + start
-        base = lo - lo % page
-        pages = (lo + (end - start) - base + page - 1) // page
+        lo = buf.data_ptr()
+        off = lo % page
+        pages = (off + ends[-1] + page - 1) // page
         vec = (ctypes.c_ubyte * pages)()
         mincore = ctypes.CDLL(None, use_errno = True).mincore
         mincore.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p]
         mincore.restype = ctypes.c_int
-        if mincore(base, pages * page, vec) != 0:
+        if mincore(lo - off, pages * page, vec) != 0:
             return None
-        resident = int(torch.frombuffer(vec, dtype = torch.uint8).bitwise_and(1).sum())
-        return min(end - start, resident * page)
+        flags = torch.frombuffer(vec, dtype = torch.uint8).bitwise_and(1)
     except Exception:
         return None
+    # Each page counts once, toward the first prefix that touches it.
+    out, done, out_pages = [], 0, 0
+    for e in ends:
+        upto = (off + e + page - 1) // page if e > 0 else 0
+        if upto > done:
+            out_pages += (upto - done) - int(flags[done:upto].sum())
+            done = upto
+        out.append(min(e, out_pages * page))
+    return out
 
 
 def _pins_in_place(budget):
@@ -380,18 +389,9 @@ def _pins_in_place(budget):
 
 def _pin_end(buf, ends, budget):
     """Largest packed end of `buf` that fits the registration budget."""
-    if _pins_in_place(budget):
-        best, start, missing = 0, 0, 0
-        for e in ends:
-            got = _in_ram(buf, start, e)
-            if got is None:
-                break
-            missing += (e - start) - got
-            if missing > budget:
-                return best
-            best, start = e, e
-        else:
-            return best
+    missing = _missing_bytes(buf, ends) if _pins_in_place(budget) else None
+    if missing is not None:
+        return max([e for e, m in zip(ends, missing) if m <= budget], default = 0)
     return max([e for e in ends if e <= budget], default = 0)
 
 
@@ -2941,8 +2941,8 @@ class BlockSwap:
         for buf in bufs:
             if buf.numel() == 0:
                 continue
-            got = _in_ram(buf, 0, buf.numel()) if in_place else None
-            cost = buf.numel() - (got or 0)
+            missing = _missing_bytes(buf, [buf.numel()]) if in_place else None
+            cost = buf.numel() if missing is None else missing[0]
             if cost > budget:
                 break
             try:
